@@ -1,32 +1,29 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sun, Moon, Globe, Github, Menu, X, ArrowUpRight } from 'lucide-react';
+import { Globe, Github, Menu, X, ArrowUpRight } from 'lucide-react';
 import { Language } from '../data/larData';
 
 interface NavbarProps {
   lang: Language;
   setLang: (lang: Language) => void;
-  isDark: boolean;
-  toggleTheme: () => void;
 }
 
 const NAV_ITEMS = [
   { id: 'inicio', pt: 'Início', en: 'Home' },
-  { id: 'sobre', pt: 'Sobre o LAR', en: 'About LAR' },
-  { id: 'focos', pt: 'Nossos Focos', en: 'Research Focus' },
-  { id: 'ecossistema', pt: 'Ecossistema', en: 'Ecosystem' },
+  { id: 'sobre', pt: 'Sobre', en: 'About' },
+  { id: 'focos', pt: 'Nossos Focos', en: 'Focus Areas' },
+  { id: 'galeria', pt: 'Galeria', en: 'Gallery' },
   { id: 'equipe', pt: 'Equipe', en: 'Team' },
-  { id: 'publicacoes', pt: 'Publicações', en: 'Publications' },
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, isDark, toggleTheme }) => {
+export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState('inicio');
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 24);
+      setScrolled(window.scrollY > 20);
       const scrollPos = window.scrollY + 180;
       for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
         const el = document.getElementById(NAV_ITEMS[i].id);
@@ -44,58 +41,52 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, isDark, toggleThe
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'py-2.5 bg-white/85 dark:bg-[#060d14]/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-cyan-500/15 shadow-lg shadow-slate-900/5 dark:shadow-cyan-950/20'
-          : 'py-4 bg-transparent'
+          ? 'py-3 bg-white/90 backdrop-blur-xl border-b border-slate-200/80 shadow-sm'
+          : 'py-5 bg-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-        {/* Brand */}
-        <a
-          href="#inicio"
-          className="flex items-center gap-3 group focus:outline-none"
-          aria-label="LAR - Laboratório de Aprendizagem Robótica"
-        >
-          <div className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/15 to-teal-500/15 dark:from-cyan-400/15 dark:to-teal-500/10 border border-cyan-600/20 dark:border-cyan-400/25 flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        {/* Logo */}
+        <a href="#inicio" className="flex items-center gap-3 group">
+          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-50 to-amber-50 border border-blue-200/80 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
             <img
-              src="./brand/lar-mascot.png"
-              alt="Mascote LAR"
-              className="w-8 h-8 object-contain dark:brightness-125 dark:contrast-110"
+              src="./brand/lar-mascot-blue.png"
+              alt="LAR"
+              className="w-8 h-8 object-contain"
             />
           </div>
           <div className="flex flex-col">
             <div className="flex items-center gap-2">
-              <span className="font-display font-bold text-lg tracking-tight text-slate-900 dark:text-white leading-none">
+              <span className="font-display font-bold text-xl tracking-tight text-blue-950 leading-none">
                 LAR
               </span>
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">
+              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-300/80 text-blue-950">
                 UERN
               </span>
             </div>
-            <span className="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block leading-tight mt-0.5">
-              {lang === 'pt' ? 'Lab. de Aprendizagem Robótica' : 'Learning & Robotics Lab'}
+            <span className="text-[11px] font-medium text-slate-500 hidden sm:block mt-0.5">
+              {lang === 'pt' ? 'Aprendizagem Robótica' : 'Learning & Robotics'}
             </span>
           </div>
         </a>
 
-        {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-1 p-1 rounded-full bg-slate-100/80 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 backdrop-blur-md">
+        {/* Desktop Pill Nav */}
+        <nav className="hidden md:flex items-center gap-1 p-1.5 rounded-full bg-white/90 border border-slate-200/90 shadow-xs">
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
             return (
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className={`relative px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors ${
-                  isActive
-                    ? 'text-slate-900 dark:text-white'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                className={`relative px-4 py-1.5 rounded-full text-sm font-semibold transition-colors ${
+                  isActive ? 'text-blue-950' : 'text-slate-600 hover:text-blue-700'
                 }`}
               >
                 {isActive && (
                   <motion.span
-                    layoutId="activeNavPill"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-white dark:bg-cyan-500/15 border border-slate-200/90 dark:border-cyan-400/30 shadow-sm -z-10"
+                    layoutId="navBubble"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-amber-300/85 -z-10"
                   />
                 )}
                 {lang === 'pt' ? item.pt : item.en}
@@ -104,39 +95,30 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, isDark, toggleThe
           })}
         </nav>
 
-        {/* Controls */}
-        <div className="flex items-center gap-2">
+        {/* Actions */}
+        <div className="flex items-center gap-2.5">
           <button
             onClick={() => setLang(lang === 'pt' ? 'en' : 'pt')}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-900/80 hover:bg-slate-200/80 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition-colors cursor-pointer"
-            title={lang === 'pt' ? 'Switch to English' : 'Mudar para Português'}
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-700 bg-white hover:bg-blue-50 border border-slate-200 transition-colors cursor-pointer"
           >
-            <Globe className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
+            <Globe className="w-3.5 h-3.5 text-blue-600" />
             <span>{lang.toUpperCase()}</span>
-          </button>
-
-          <button
-            onClick={toggleTheme}
-            className="p-2 rounded-lg text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-900/80 hover:bg-slate-200/80 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition-colors cursor-pointer"
-            aria-label={isDark ? 'Ativar tema claro' : 'Ativar tema escuro'}
-          >
-            {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
           </button>
 
           <a
             href="https://github.com/ROBOLDO-UERN"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 shadow-md shadow-cyan-600/20 transition-all"
+            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-blue-700 hover:bg-blue-800 shadow-md shadow-blue-700/20 transition-all"
           >
             <Github className="w-3.5 h-3.5" />
-            <span>ROBOLDO-UERN</span>
-            <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
+            <span>GitHub</span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-amber-300" />
           </a>
 
           <button
             onClick={() => setMobileOpen((v) => !v)}
-            className="lg:hidden p-2 rounded-lg text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer"
+            className="md:hidden p-2 rounded-xl text-slate-700 bg-white border border-slate-200 cursor-pointer"
             aria-label="Menu"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -144,14 +126,14 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, isDark, toggleThe
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Menu */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden overflow-hidden bg-white/95 dark:bg-[#08121c]/95 backdrop-blur-xl border-b border-slate-200 dark:border-cyan-500/20"
+            className="md:hidden overflow-hidden bg-white border-b border-slate-200 shadow-lg"
           >
             <div className="px-4 py-4 flex flex-col gap-1.5">
               {NAV_ITEMS.map((item) => (
@@ -159,10 +141,10 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, isDark, toggleThe
                   key={item.id}
                   href={`#${item.id}`}
                   onClick={() => setMobileOpen(false)}
-                  className={`px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                  className={`px-4 py-2.5 rounded-xl text-sm font-semibold ${
                     activeId === item.id
-                      ? 'bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 font-semibold'
-                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60'
+                      ? 'bg-amber-300/70 text-blue-950'
+                      : 'text-slate-600 hover:bg-slate-50'
                   }`}
                 >
                   {lang === 'pt' ? item.pt : item.en}
@@ -172,10 +154,10 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, isDark, toggleThe
                 href="https://github.com/ROBOLDO-UERN"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-cyan-600 to-teal-600"
+                className="mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-blue-700"
               >
                 <Github className="w-4 h-4" />
-                <span>GitHub • ROBOLDO-UERN</span>
+                <span>GitHub • LAR / UERN</span>
               </a>
             </div>
           </motion.div>

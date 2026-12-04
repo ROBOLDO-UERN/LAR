@@ -1,196 +1,169 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Microscope,
-  Accessibility,
   GraduationCap,
-  Code2,
-  MapPin,
+  FlaskConical,
+  HeartHandshake,
+  Cpu,
   X,
-  ZoomIn,
   ChevronLeft,
   ChevronRight,
+  Expand,
 } from 'lucide-react';
-import { ABOUT_PILLARS, GALLERY_PHOTOS, Language, tr } from '../data/larData';
+import { ABOUT_VISUAL_CARDS, GALLERY_PHOTOS, Language, tr } from '../data/larData';
 
 interface AboutSectionProps {
   lang: Language;
-  isDark: boolean;
 }
 
-const PILLAR_ICONS = {
-  microscope: Microscope,
-  accessibility: Accessibility,
-  graduation: GraduationCap,
-  code: Code2,
+const ICONS = {
+  cap: GraduationCap,
+  flask: FlaskConical,
+  heart: HeartHandshake,
+  cpu: Cpu,
 };
 
-export const AboutSection: React.FC<AboutSectionProps> = ({ lang, isDark }) => {
+export const AboutSection: React.FC<AboutSectionProps> = ({ lang }) => {
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
-
   const openPhoto = lightboxIdx !== null ? GALLERY_PHOTOS[lightboxIdx] : null;
 
   return (
-    <section id="sobre" className="py-20 lg:py-28 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        {/* Header + Institutional Card */}
+    <section id="sobre" className="py-16 lg:py-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+        {/* Visual About Split */}
         <div className="grid lg:grid-cols-12 gap-10 items-center">
+          {/* Visual Photo Showcase */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            className="lg:col-span-7 space-y-5"
+            initial={{ opacity: 0, x: -16 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="lg:col-span-5 relative"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/25 text-teal-700 dark:text-teal-300 font-mono text-xs font-semibold">
-              <span>01 // {lang === 'pt' ? 'SOBRE O LABORATÓRIO' : 'ABOUT THE LAB'}</span>
-            </div>
-
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
-              {lang === 'pt'
-                ? 'Onde a pesquisa acadêmica ganha corpo, voz e propósito social'
-                : 'Where academic research gains body, voice, and social purpose'}
-            </h2>
-
-            <div className="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-base">
-              <p>
-                {lang === 'pt' ? (
-                  <>
-                    Institucionalizado em <strong>2019</strong> no Departamento de Ciência da Computação (DCC) do{' '}
-                    <strong>Campus Avançado de Natal</strong> da{' '}
-                    <strong>Universidade do Estado do Rio Grande do Norte (UERN)</strong>, o{' '}
-                    <strong>Laboratório de Aprendizagem Robótica (LAR)</strong> nasceu com a missão de democratizar a
-                    robótica, a inteligência computacional e a inovação aberta no Rio Grande do Norte.
-                  </>
-                ) : (
-                  <>
-                    Established in <strong>2019</strong> within the Department of Computer Science (DCC) at the{' '}
-                    <strong>Natal Campus</strong> of the{' '}
-                    <strong>State University of Rio Grande do Norte (UERN)</strong>, the{' '}
-                    <strong>Learning and Robotics Laboratory (LAR)</strong> was founded to democratize robotics,
-                    computational intelligence, and open innovation.
-                  </>
-                )}
-              </p>
-              <p>
-                {lang === 'pt'
-                  ? 'No LAR, hardware impresso em 3D, sistemas embarcados, visão computacional e modelos modernos de Inteligência Artificial se encontram para criar plataformas acessíveis — como o robô social Roboldo e os kits CellBots — voltadas à educação pública, inclusão de crianças com TEA e formação científica de alto nível.'
-                  : 'At LAR, 3D-printed hardware, embedded microcontrollers, computer vision, and modern AI models converge to create accessible platforms — such as the Roboldo social robot and CellBots kits — supporting public schools, autism inclusion, and scientific training.'}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <div className="inline-flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-900/80 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800">
-                <MapPin className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
-                <span>UERN — Campus Avançado de Natal • Natal, RN</span>
-              </div>
-              <img
-                src={isDark ? './brand/uern-logo-dark.png' : './brand/uern-logo.png'}
-                alt="Logo UERN"
-                className="h-7 w-auto object-contain opacity-90"
-              />
-            </div>
-          </motion.div>
-
-          {/* Right Brand & Identity Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            className="lg:col-span-5"
-          >
-            <div className="relative p-8 rounded-3xl bg-gradient-to-br from-white via-cyan-50/40 to-teal-50/40 dark:from-[#0b1826] dark:via-[#09131e] dark:to-[#0c1d29] border border-slate-200/90 dark:border-cyan-500/20 shadow-xl flex flex-col items-center text-center space-y-5">
-              <img
-                src={isDark ? './brand/lar-logo-full-dark.png' : './brand/lar-logo-full.png'}
-                alt="Identidade Oficial LAR"
-                className="h-44 w-auto object-contain drop-shadow-md"
-              />
-              <p className="text-sm text-slate-600 dark:text-slate-300 max-w-sm leading-relaxed">
-                {lang === 'pt'
-                  ? 'Ensino, Pesquisa e Extensão conectados em código aberto na organização oficial ROBOLDO-UERN.'
-                  : 'Teaching, Research, and Outreach united in open source under the official ROBOLDO-UERN organization.'}
-              </p>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* 4 Institutional Pillars */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {ABOUT_PILLARS.map((pillar, idx) => {
-            const Icon = PILLAR_ICONS[pillar.icon];
-            return (
-              <motion.div
-                key={pillar.id}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.08 }}
-                className="p-6 rounded-2xl bg-white/85 dark:bg-slate-900/65 border border-slate-200/80 dark:border-slate-800/90 hover:border-cyan-500/40 dark:hover:border-cyan-400/35 transition-all group"
-              >
-                <div className="w-11 h-11 rounded-xl bg-cyan-500/10 dark:bg-cyan-400/10 border border-cyan-500/20 flex items-center justify-center text-cyan-600 dark:text-cyan-300 mb-4 group-hover:scale-110 transition-transform">
-                  <Icon className="w-5 h-5" />
-                </div>
-                <h3 className="font-display font-bold text-base text-slate-900 dark:text-white mb-2">
-                  {tr(pillar.title, lang)}
-                </h3>
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  {tr(pillar.desc, lang)}
-                </p>
-              </motion.div>
-            );
-          })}
-        </div>
-
-        {/* Real Lab Photo Gallery */}
-        <div className="space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div>
-              <h3 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
-                {lang === 'pt' ? 'Vivência no Laboratório' : 'Inside the Laboratory'}
-              </h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400">
-                {lang === 'pt'
-                  ? 'Clique em qualquer registro para ampliar os protótipos, bancadas e momentos da equipe.'
-                  : 'Click any photo to inspect our prototypes, workbenches, and team moments.'}
-              </p>
-            </div>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {GALLERY_PHOTOS.map((photo, idx) => (
-              <motion.button
-                key={photo.id}
-                onClick={() => setLightboxIdx(idx)}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.05 }}
-                className="group relative rounded-2xl overflow-hidden aspect-[16/10] bg-slate-900 border border-slate-200 dark:border-slate-800 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-500"
-              >
+            <div className="rounded-[32px] bg-gradient-to-br from-blue-600 to-blue-800 p-3 shadow-xl shadow-blue-900/15">
+              <div className="rounded-[24px] overflow-hidden aspect-[4/3.6]">
                 <img
-                  src={photo.src}
-                  alt={tr(photo.title, lang)}
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  src="./gallery/lar-library-team.webp"
+                  alt="Comunidade LAR na UERN"
+                  className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
-                <div className="absolute top-3 right-3 p-2 rounded-full bg-slate-950/60 text-white opacity-0 group-hover:opacity-100 transition-opacity">
-                  <ZoomIn className="w-4 h-4" />
-                </div>
-                <div className="absolute bottom-3 left-4 right-4">
-                  <span className="inline-block font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-500/25 text-cyan-200 border border-cyan-400/30 mb-1">
-                    {tr(photo.category, lang)}
-                  </span>
-                  <div className="font-display text-sm font-semibold text-white leading-snug">
-                    {tr(photo.title, lang)}
+              </div>
+              <div className="px-4 py-3.5 flex items-center justify-between text-white">
+                <div>
+                  <div className="font-display font-bold text-sm">
+                    {lang === 'pt' ? 'Laboratório Institucionalizado em 2019' : 'Established in 2019'}
+                  </div>
+                  <div className="text-xs text-blue-100">
+                    {lang === 'pt' ? 'Departamento de Ciência da Computação • UERN' : 'Computer Science Dept • UERN'}
                   </div>
                 </div>
-              </motion.button>
+                <span className="px-3 py-1 rounded-full bg-amber-300 text-blue-950 font-display font-bold text-xs">
+                  Natal/RN
+                </span>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Concise Story + 4 Visual Pillar Tiles */}
+          <motion.div
+            initial={{ opacity: 0, x: 16 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="lg:col-span-7 space-y-6"
+          >
+            <div className="space-y-3">
+              <span className="inline-block px-3.5 py-1 rounded-full bg-amber-200/80 text-blue-950 text-xs font-bold uppercase tracking-wider">
+                {lang === 'pt' ? 'Sobre o LAR' : 'About LAR'}
+              </span>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
+                {lang === 'pt'
+                  ? 'Um laboratório feito por pessoas curiosas para transformar o ensino e a pesquisa'
+                  : 'A laboratory built by curious minds transforming education and research'}
+              </h2>
+              <p className="text-slate-600 text-base leading-relaxed">
+                {lang === 'pt'
+                  ? 'Vinculado ao curso de Ciência da Computação da UERN (Campus Natal), o LAR reúne docentes e estudantes em projetos de robótica móvel, inteligência artificial, visão computacional e tecnologias educacionais acessíveis.'
+                  : 'Part of UERN’s Computer Science program in Natal, LAR brings together faculty and students across mobile robotics, AI, computer vision, and accessible educational technologies.'}
+              </p>
+            </div>
+
+            {/* 2x2 Clean Visual Cards */}
+            <div className="grid sm:grid-cols-2 gap-4">
+              {ABOUT_VISUAL_CARDS.map((card) => {
+                const Icon = ICONS[card.icon];
+                const isBlue = card.tone === 'blue';
+                return (
+                  <div key={card.id} className="clean-card rounded-2xl p-5 flex items-start gap-4">
+                    <div
+                      className={`w-12 h-12 rounded-2xl shrink-0 flex items-center justify-center ${
+                        isBlue
+                          ? 'bg-blue-100 text-blue-700'
+                          : 'bg-amber-200/80 text-amber-900'
+                      }`}
+                    >
+                      <Icon className="w-6 h-6" />
+                    </div>
+                    <div className="space-y-1">
+                      <h3 className="font-display font-bold text-base text-slate-900">
+                        {tr(card.title, lang)}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-500 leading-snug">
+                        {tr(card.caption, lang)}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Visual Gallery Strip */}
+        <div id="galeria" className="space-y-6 scroll-mt-24">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <span className="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold uppercase tracking-wider mb-2">
+                {lang === 'pt' ? 'Galeria Visual' : 'Photo Gallery'}
+              </span>
+              <h3 className="font-display text-2xl sm:text-3xl font-bold text-slate-900">
+                {lang === 'pt' ? 'O dia a dia no laboratório' : 'Life inside the lab'}
+              </h3>
+            </div>
+            <p className="text-sm text-slate-500">
+              {lang === 'pt' ? 'Toque em qualquer foto para ampliar' : 'Click any photo to expand'}
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {GALLERY_PHOTOS.map((photo, idx) => (
+              <button
+                key={photo.id}
+                onClick={() => setLightboxIdx(idx)}
+                className="group clean-card rounded-3xl p-2.5 text-left cursor-pointer"
+              >
+                <div className="relative rounded-2xl overflow-hidden aspect-[16/10]">
+                  <img
+                    src={photo.src}
+                    alt={tr(photo.title, lang)}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-blue-900 shadow-xs">
+                    {tr(photo.tag, lang)}
+                  </span>
+                  <span className="absolute bottom-3 right-3 p-2 rounded-full bg-amber-300 text-blue-950 opacity-0 group-hover:opacity-100 transition-opacity shadow-md">
+                    <Expand className="w-4 h-4" />
+                  </span>
+                </div>
+                <div className="px-2 pt-3 pb-1 font-display font-bold text-sm text-slate-800 group-hover:text-blue-700 transition-colors">
+                  {tr(photo.title, lang)}
+                </div>
+              </button>
             ))}
           </div>
         </div>
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Clean Lightbox */}
       <AnimatePresence>
         {openPhoto && lightboxIdx !== null && (
           <motion.div
@@ -198,54 +171,55 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ lang, isDark }) => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setLightboxIdx(null)}
-            className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-4"
           >
             <motion.div
               initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.94, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl w-full rounded-3xl bg-slate-900 border border-slate-700 overflow-hidden shadow-2xl"
+              className="relative max-w-4xl w-full rounded-3xl bg-white p-3 shadow-2xl"
             >
               <button
                 onClick={() => setLightboxIdx(null)}
-                className="absolute top-4 right-4 z-10 p-2 rounded-full bg-slate-950/75 text-white hover:bg-slate-800 cursor-pointer"
+                className="absolute top-5 right-5 z-10 p-2 rounded-full bg-white/90 text-slate-800 hover:bg-amber-300 shadow-md cursor-pointer"
                 aria-label="Fechar"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="relative bg-black flex items-center justify-center max-h-[72vh]">
+              <div className="relative rounded-2xl overflow-hidden bg-slate-100 flex items-center justify-center max-h-[74vh]">
                 <img
                   src={openPhoto.src}
                   alt={tr(openPhoto.title, lang)}
-                  className="max-h-[72vh] w-auto object-contain"
+                  className="max-h-[74vh] w-auto object-contain"
                 />
                 <button
                   onClick={() =>
                     setLightboxIdx((lightboxIdx - 1 + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length)
                   }
-                  className="absolute left-3 p-2.5 rounded-full bg-slate-950/75 text-white hover:bg-cyan-600 transition-colors cursor-pointer"
-                  aria-label="Foto anterior"
+                  className="absolute left-3 p-2.5 rounded-full bg-white/90 text-blue-950 hover:bg-amber-300 shadow-md cursor-pointer"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
                 <button
                   onClick={() => setLightboxIdx((lightboxIdx + 1) % GALLERY_PHOTOS.length)}
-                  className="absolute right-3 p-2.5 rounded-full bg-slate-950/75 text-white hover:bg-cyan-600 transition-colors cursor-pointer"
-                  aria-label="Próxima foto"
+                  className="absolute right-3 p-2.5 rounded-full bg-white/90 text-blue-950 hover:bg-amber-300 shadow-md cursor-pointer"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
               </div>
 
-              <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <span className="font-mono text-xs text-cyan-400">{tr(openPhoto.category, lang)}</span>
-                  <h4 className="font-display text-lg font-bold text-white">{tr(openPhoto.title, lang)}</h4>
-                  <p className="text-sm text-slate-300 mt-0.5">{tr(openPhoto.caption, lang)}</p>
+              <div className="px-3 py-3 flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <span className="px-2.5 py-0.5 rounded-full bg-amber-200 text-blue-950 text-xs font-bold">
+                    {tr(openPhoto.tag, lang)}
+                  </span>
+                  <h4 className="font-display font-bold text-base text-slate-900">
+                    {tr(openPhoto.title, lang)}
+                  </h4>
                 </div>
-                <span className="font-mono text-xs text-slate-400 shrink-0">
+                <span className="text-xs font-bold text-slate-400">
                   {lightboxIdx + 1} / {GALLERY_PHOTOS.length}
                 </span>
               </div>
