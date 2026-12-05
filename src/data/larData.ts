@@ -1,22 +1,776 @@
-export type Language = 'pt' | 'en';
+export type Language = 'pt' | 'en' | 'es' | 'fr' | 'de' | 'zh' | 'ar';
 
-export interface BiText {
-  pt: string;
-  en: string;
+export interface LanguageOption {
+  code: Language;
+  short: string;
+  nativeName: string;
+  htmlLang: string;
+  dir: 'ltr' | 'rtl';
 }
 
-export const tr = (item: BiText, lang: Language): string => item[lang];
+export const LANGUAGES: LanguageOption[] = [
+  { code: 'pt', short: 'PT-BR', nativeName: 'Português (BR)', htmlLang: 'pt-BR', dir: 'ltr' },
+  { code: 'en', short: 'EN', nativeName: 'English', htmlLang: 'en', dir: 'ltr' },
+  { code: 'es', short: 'ES', nativeName: 'Español', htmlLang: 'es', dir: 'ltr' },
+  { code: 'fr', short: 'FR', nativeName: 'Français', htmlLang: 'fr', dir: 'ltr' },
+  { code: 'de', short: 'DE', nativeName: 'Deutsch', htmlLang: 'de', dir: 'ltr' },
+  { code: 'zh', short: '中文', nativeName: '简体中文', htmlLang: 'zh-CN', dir: 'ltr' },
+  { code: 'ar', short: 'AR', nativeName: 'العربية', htmlLang: 'ar', dir: 'rtl' },
+];
+
+export type MultiText = Record<Language, string>;
+
+export const tr = (item: MultiText, lang: Language): string => item[lang] || item.pt;
+
+export const UI_TEXT: Record<string, MultiText> = {
+  uernHeader: {
+    pt: 'Universidade do Estado do Rio Grande do Norte • DCC — Campus Natal',
+    en: 'State University of Rio Grande do Norte • Computer Science — Natal Campus',
+    es: 'Universidad del Estado de Río Grande del Norte • Computación — Campus Natal',
+    fr: 'Université d’État du Rio Grande do Norte • Informatique — Campus Natal',
+    de: 'Staatliche Universität von Rio Grande do Norte • Informatik — Campus Natal',
+    zh: '北里奥格兰德州立大学 • 计算机科学系 — 纳塔尔校区',
+    ar: 'جامعة ولاية ريو غراندي دو نورتي • علوم الحاسوب — حرم ناتال',
+  },
+  labSubtitle: {
+    pt: 'Laboratório de Aprendizagem Robótica',
+    en: 'Learning & Robotics Laboratory',
+    es: 'Laboratorio de Aprendizaje Robótico',
+    fr: 'Laboratoire d’Apprentissage Robotique',
+    de: 'Labor für Robotisches Lernen',
+    zh: '机器人学习实验室',
+    ar: 'مختبر التعلم الروبوتي',
+  },
+  navHome: {
+    pt: 'Início',
+    en: 'Home',
+    es: 'Inicio',
+    fr: 'Accueil',
+    de: 'Start',
+    zh: '首页',
+    ar: 'الرئيسية',
+  },
+  navAbout: {
+    pt: 'Sobre',
+    en: 'About',
+    es: 'Nosotros',
+    fr: 'À propos',
+    de: 'Über uns',
+    zh: '关于我们',
+    ar: 'عن المختبر',
+  },
+  navFocus: {
+    pt: 'Nossos Focos',
+    en: 'Focus Areas',
+    es: 'Líneas de Enfoque',
+    fr: 'Axes de Recherche',
+    de: 'Schwerpunkte',
+    zh: '研究方向',
+    ar: 'مجالات التركيز',
+  },
+  navRobots: {
+    pt: 'Robôs',
+    en: 'Robots',
+    es: 'Robots',
+    fr: 'Robots',
+    de: 'Roboter',
+    zh: '机器人平台',
+    ar: 'الروبوتات',
+  },
+  navGallery: {
+    pt: 'Registros',
+    en: 'Gallery',
+    es: 'Galería',
+    fr: 'Galerie',
+    de: 'Einblicke',
+    zh: '实验室风采',
+    ar: 'معرض الصور',
+  },
+  navTeam: {
+    pt: 'Equipe',
+    en: 'Team',
+    es: 'Equipo',
+    fr: 'Équipe',
+    de: 'Team',
+    zh: '研究团队',
+    ar: 'الفريق',
+  },
+  robotsTitle: {
+    pt: 'Nossos robôs',
+    en: 'Our robots',
+    es: 'Nuestros robots',
+    fr: 'Nos robots',
+    de: 'Unsere Roboter',
+    zh: '实验室机器人平台',
+    ar: 'روبوتات المختبر',
+  },
+  robotsSubtitle: {
+    pt: 'Plataformas físicas utilizadas em pesquisa, ensino e extensão no LAR.',
+    en: 'Physical robotic platforms used for research, teaching, and outreach at LAR.',
+    es: 'Plataformas físicas utilizadas en investigación, docencia y extensión en el LAR.',
+    fr: 'Plateformes physiques utilisées pour la recherche, l’enseignement et la médiation au LAR.',
+    de: 'Physische Roboterplattformen für Forschung, Lehre und Transfer am LAR.',
+    zh: '用于科研、教学与社会服务的实验室实体机器人平台。',
+    ar: 'المنصات الروبوتية المستخدمة في البحث والتدريس وخدمة المجتمع بالمختبر.',
+  },
+  a11ySkip: {
+    pt: 'Pular para o conteúdo principal',
+    en: 'Skip to main content',
+    es: 'Saltar al contenido principal',
+    fr: 'Aller au contenu principal',
+    de: 'Zum Hauptinhalt springen',
+    zh: '跳转到主要内容',
+    ar: 'الانتقال إلى المحتوى الرئيسي',
+  },
+  a11yLabel: {
+    pt: 'Acessibilidade',
+    en: 'Accessibility',
+    es: 'Accesibilidad',
+    fr: 'Accessibilité',
+    de: 'Barrierefreiheit',
+    zh: '无障碍设置',
+    ar: 'إمكانية الوصول',
+  },
+  a11yFontSize: {
+    pt: 'Tamanho do texto',
+    en: 'Text size',
+    es: 'Tamaño del texto',
+    fr: 'Taille du texte',
+    de: 'Textgröße',
+    zh: '字体大小',
+    ar: 'حجم النص',
+  },
+  a11yHighContrast: {
+    pt: 'Alto contraste',
+    en: 'High contrast',
+    es: 'Alto contraste',
+    fr: 'Contraste élevé',
+    de: 'Hoher Kontrast',
+    zh: '高对比度',
+    ar: 'تباين عالٍ',
+  },
+  a11yReduceMotion: {
+    pt: 'Reduzir animações',
+    en: 'Reduce motion',
+    es: 'Reducir animaciones',
+    fr: 'Réduire les animations',
+    de: 'Animationen reduzieren',
+    zh: '减少动画',
+    ar: 'تقليل الحركة',
+  },
+  a11yReadingRuler: {
+    pt: 'Régua de leitura',
+    en: 'Reading ruler',
+    es: 'Regla de lectura',
+    fr: 'Règle de lecture',
+    de: 'Leselineal',
+    zh: '阅读标尺',
+    ar: 'مسطرة القراءة',
+  },
+  a11yGrayscale: {
+    pt: 'Escala de cinza',
+    en: 'Grayscale',
+    es: 'Escala de grises',
+    fr: 'Niveaux de gris',
+    de: 'Graustufen',
+    zh: '灰度模式',
+    ar: 'تدرج رمادي',
+  },
+  a11yHighlightLinks: {
+    pt: 'Destacar links',
+    en: 'Highlight links',
+    es: 'Resaltar enlaces',
+    fr: 'Mettre en évidence les liens',
+    de: 'Links hervorheben',
+    zh: '高亮链接',
+    ar: 'تمييز الروابط',
+  },
+  a11yWideSpacing: {
+    pt: 'Espaçamento ampliado',
+    en: 'Wide text spacing',
+    es: 'Espaciado amplio',
+    fr: 'Espacement élargi',
+    de: 'Erweiterter Textabstand',
+    zh: '宽松字距行距',
+    ar: 'تباعد نصي واسع',
+  },
+  a11yResetAll: {
+    pt: 'Restaurar padrões',
+    en: 'Reset defaults',
+    es: 'Restaurar valores',
+    fr: 'Réinitialiser',
+    de: 'Zurücksetzen',
+    zh: '恢复默认',
+    ar: 'إعادة الضبط',
+  },
+  a11ySkipNav: {
+    pt: 'Ir para o menu',
+    en: 'Skip to menu',
+    es: 'Ir al menú',
+    fr: 'Aller au menu',
+    de: 'Zum Menü springen',
+    zh: '跳转到菜单',
+    ar: 'الانتقال إلى القائمة',
+  },
+  a11ySkipFooter: {
+    pt: 'Ir para o rodapé',
+    en: 'Skip to footer',
+    es: 'Ir al pie de página',
+    fr: 'Aller au pied de page',
+    de: 'Zur Fußzeile springen',
+    zh: '跳转到页脚',
+    ar: 'الانتقال إلى التذييل',
+  },
+  a11yStatement: {
+    pt: 'Acessibilidade conforme eMAG, LBI (Lei nº 13.146/2015) e VLibras.',
+    en: 'Accessibility aligned with eMAG, Brazilian Inclusion Law (LBI 13.146/2015), and VLibras.',
+    es: 'Accesibilidad conforme a eMAG, LBI (Ley 13.146/2015) y VLibras.',
+    fr: 'Accessibilité conforme eMAG, LBI (Loi 13.146/2015) et VLibras.',
+    de: 'Barrierefreiheit gemäß eMAG, LBI (Gesetz 13.146/2015) und VLibras.',
+    zh: '无障碍设计符合巴西 eMAG、LBI（第 13.146/2015 号法律）及 VLibras 标准。',
+    ar: 'إمكانية الوصول متوافقة مع معايير eMAG وقانون الشمول البرازيلي وVLibras.',
+  },
+  heroKicker: {
+    pt: 'PESQUISA, ENSINO & EXTENSÃO • DESDE 2019',
+    en: 'RESEARCH, TEACHING & OUTREACH • SINCE 2019',
+    es: 'INVESTIGACIÓN, DOCENCIA Y EXTENSIÓN • DESDE 2019',
+    fr: 'RECHERCHE, ENSEIGNEMENT & EXTENSION • DEPUIS 2019',
+    de: 'FORSCHUNG, LEHRE & TRANSFER • SEIT 2019',
+    zh: '科研 · 教学 · 社会服务 · 创立于 2019 年',
+    ar: 'البحث العلمي والتدريس وخدمة المجتمع • منذ ٢٠١٩',
+  },
+  heroTitleA: {
+    pt: 'Ciência da computação e ',
+    en: 'Computer science and ',
+    es: 'Ciencias de la computación y ',
+    fr: 'Informatique et ',
+    de: 'Informatik und ',
+    zh: '以计算机科学与',
+    ar: 'علوم الحاسوب و',
+  },
+  heroTitleHighlight: {
+    pt: 'robótica aplicada',
+    en: 'applied robotics',
+    es: 'robótica aplicada',
+    fr: 'robotique appliquée',
+    de: 'angewandte Robotik',
+    zh: '应用机器人技术',
+    ar: 'الروبوتات التطبيقية',
+  },
+  heroTitleB: {
+    pt: ' a serviço da educação.',
+    en: ' advancing education.',
+    es: ' al servicio de la educación.',
+    fr: ' au service de l’éducation.',
+    de: ' im Dienst der Bildung.',
+    zh: '赋能教育创新。',
+    ar: ' في خدمة التعليم.',
+  },
+  heroDesc: {
+    pt: 'No LAR/UERN, professores e estudantes desenvolvem robôs móveis, inteligência artificial, visão computacional e tecnologias acessíveis voltadas para escolas e para a sociedade.',
+    en: 'At LAR/UERN, professors and students build mobile robots, artificial intelligence, computer vision, and accessible technologies designed for schools and society.',
+    es: 'En el LAR/UERN, profesores y estudiantes desarrollan robots móviles, inteligencia artificial, visión por computadora y tecnologías accesibles para las escuelas y la sociedad.',
+    fr: 'Au LAR/UERN, professeurs et étudiants conçoivent des robots mobiles, de l’intelligence artificielle, de la vision par ordinateur et des technologies accessibles pour l’école et la société.',
+    de: 'Am LAR/UERN entwickeln Lehrende und Studierende mobile Roboter, künstliche Intelligenz, Computer Vision und barrierefreie Technologien für Bildung und Gesellschaft.',
+    zh: '在北里奥格兰德州立大学机器人学习实验室（LAR），师生携手研发移动机器人、人工智能、计算机视觉与无障碍教育技术。',
+    ar: 'في مختبر التعلم الروبوتي (LAR/UERN)، يطوّر الأساتذة والطلاب الروبوتات المتنقلة والذكاء الاصطناعي والرؤية الحاسوبية والتقنيات التعليمية الميسّرة.',
+  },
+  heroCtaFocus: {
+    pt: 'Conhecer nossos focos',
+    en: 'Explore focus areas',
+    es: 'Conocer nuestras líneas',
+    fr: 'Découvrir nos axes',
+    de: 'Schwerpunkte entdecken',
+    zh: '了解研究方向',
+    ar: 'استكشف مجالاتنا',
+  },
+  heroCtaTeam: {
+    pt: 'Ver nossa equipe',
+    en: 'Meet the team',
+    es: 'Ver el equipo',
+    fr: 'Voir l’équipe',
+    de: 'Unser Team',
+    zh: '认识团队',
+    ar: 'تعرّف على الفريق',
+  },
+  statFounded: {
+    pt: 'Fundação na UERN',
+    en: 'Founded at UERN',
+    es: 'Fundación en UERN',
+    fr: 'Fondation à l’UERN',
+    de: 'Gründung an der UERN',
+    zh: '实验室创立',
+    ar: 'التأسيس في UERN',
+  },
+  statTracks: {
+    pt: 'Linhas de pesquisa',
+    en: 'Research lines',
+    es: 'Líneas activas',
+    fr: 'Axes de recherche',
+    de: 'Forschungslinien',
+    zh: '核心研究方向',
+    ar: 'مسارات بحثية',
+  },
+  statCampus: {
+    pt: 'Natal, RN — Brasil',
+    en: 'Natal, RN — Brazil',
+    es: 'Natal, RN — Brasil',
+    fr: 'Natal, RN — Brésil',
+    de: 'Natal, RN — Brasilien',
+    zh: '巴西 · 纳塔尔校区',
+    ar: 'ناتال — البرازيل',
+  },
+  aboutEyebrow: {
+    pt: '01 — SOBRE O LABORATÓRIO',
+    en: '01 — ABOUT THE LABORATORY',
+    es: '01 — SOBRE EL LABORATORIO',
+    fr: '01 — LE LABORATOIRE',
+    de: '01 — DAS LABOR',
+    zh: '01 — 关于实验室',
+    ar: '٠١ — عن المختبر',
+  },
+  aboutTitle: {
+    pt: 'Onde a teoria do curso ganha movimento na bancada',
+    en: 'Where computer science theory comes alive on the workbench',
+    es: 'Donde la teoría informática cobra movimiento en el laboratorio',
+    fr: 'Là où la théorie informatique prend vie sur l’établi',
+    de: 'Wo Informatiktheorie auf der Werkbank in Bewegung kommt',
+    zh: '让计算机科学理论在实验台上真正运转起来',
+    ar: 'حيث تتحول نظريات علوم الحاسوب إلى ابتكارات حية',
+  },
+  aboutParagraph: {
+    pt: 'Institucionalizado em 2019 no Departamento de Ciência da Computação da UERN (Campus Avançado de Natal), o Laboratório de Aprendizagem Robótica (LAR) integra iniciação científica, pós-graduação e extensão pública na criação de hardware aberto, software livre e pesquisa experimental.',
+    en: 'Established in 2019 at UERN’s Department of Computer Science (Natal Campus), the Learning and Robotics Laboratory (LAR) unites undergraduate research, graduate studies, and public outreach around open hardware, open software, and experimental science.',
+    es: 'Institucionalizado en 2019 en el Departamento de Ciencias de la Computación de la UERN (Campus Natal), el LAR articula iniciación científica, posgrado y extensión universitaria mediante hardware abierto, software libre e investigación experimental.',
+    fr: 'Créé en 2019 au sein du Département d’Informatique de l’UERN (Campus de Natal), le LAR réunit initiation scientifique, master et actions publiques autour du matériel ouvert, du logiciel libre et de la recherche expérimentale.',
+    de: 'Das 2019 am Fachbereich Informatik der UERN (Campus Natal) gegründete LAR verbindet Nachwuchsforschung, Masterstudium und Wissenstransfer mit Open Hardware, freier Software und experimenteller Robotik.',
+    zh: '实验室于 2019 年在北里奥格兰德州立大学（纳塔尔校区）计算机科学系正式设立，贯通本科科研、研究生培养与公共教育推广，专注于开源硬件与实验研究。',
+    ar: 'تأسس مختبر التعلم الروبوتي عام ٢٠١٩ بقسم علوم الحاسوب في جامعة UERN بحرم ناتال، ليجمع بين البحث العلمي والدراسات العليا وخدمة المجتمع عبر العتاد والبرمجيات المفتوحة.',
+  },
+  focusEyebrow: {
+    pt: '02 — NOSSOS FOCOS',
+    en: '02 — FOCUS AREAS',
+    es: '02 — NUESTROS ENFOQUES',
+    fr: '02 — AXES DE RECHERCHE',
+    de: '02 — FORSCHUNGSSCHWERPUNKTE',
+    zh: '02 — 研究方向',
+    ar: '٠٢ — مجالات التركيز',
+  },
+  focusTitle: {
+    pt: 'Áreas de pesquisa e desenvolvimento',
+    en: 'Research & development tracks',
+    es: 'Áreas de investigación y desarrollo',
+    fr: 'Domaines de recherche et développement',
+    de: 'Forschungs- und Entwicklungsfelder',
+    zh: '核心科研与开发领域',
+    ar: 'مجالات البحث والتطوير',
+  },
+  focusSubtitle: {
+    pt: 'Frentes complementares que guiam os projetos, orientações e publicações do laboratório.',
+    en: 'Complementary tracks guiding our laboratory prototypes, advising, and publications.',
+    es: 'Líneas complementarias que orientan los prototipos, tutorías y publicaciones del laboratorio.',
+    fr: 'Des thématiques complémentaires qui guident nos prototypes, encadrements et publications.',
+    de: 'Komplementäre Themenfelder für unsere Prototypen, Abschlussarbeiten und Publikationen.',
+    zh: '六大互补方向共同支撑实验室的原型研发、学术指导与论文发表。',
+    ar: 'مسارات متكاملة توجّه النماذج الأولية والإشراف الأكاديمي والمنشورات العلمية بالمختبر.',
+  },
+  galleryEyebrow: {
+    pt: '03 — VIVÊNCIA NO LAR',
+    en: '03 — INSIDE LAR',
+    es: '03 — VIDA EN EL LAR',
+    fr: '03 — VIE AU LABORATOIRE',
+    de: '03 — EINBLICKE INS LABOR',
+    zh: '03 — 实验室掠影',
+    ar: '٠٣ — داخل المختبر',
+  },
+  galleryTitle: {
+    pt: 'Bancadas, protótipos e comunidade',
+    en: 'Workbenches, prototypes, and community',
+    es: 'Bancos de trabajo, prototipos y comunidad',
+    fr: 'Établis, prototypes et communauté',
+    de: 'Werkbänke, Prototypen und Gemeinschaft',
+    zh: '实验台、原型机与学术社区',
+    ar: 'طاولات العمل والنماذج الأولية والمجتمع البحثي',
+  },
+  teamEyebrow: {
+    pt: '04 — NOSSA EQUIPE',
+    en: '04 — OUR TEAM',
+    es: '04 — NUESTRO EQUIPO',
+    fr: '04 — NOTRE ÉQUIPE',
+    de: '04 — UNSER TEAM',
+    zh: '04 — 研究团队',
+    ar: '٠٤ — فريق العمل',
+  },
+  teamTitle: {
+    pt: 'Pesquisadores que constroem o LAR',
+    en: 'Researchers building LAR',
+    es: 'Investigadores que construyen el LAR',
+    fr: 'Les chercheurs qui bâtissent le LAR',
+    de: 'Forschende hinter dem LAR',
+    zh: '共建实验室的师生团队',
+    ar: 'الباحثون الذين يبنون مختبر LAR',
+  },
+  tabAll: {
+    pt: 'Todos',
+    en: 'All',
+    es: 'Todos',
+    fr: 'Tous',
+    de: 'Alle',
+    zh: '全部成员',
+    ar: 'الجميع',
+  },
+  tabProfessors: {
+    pt: 'Professores',
+    en: 'Professors',
+    es: 'Profesores',
+    fr: 'Professeurs',
+    de: 'Professoren',
+    zh: '指导教授',
+    ar: 'الأساتذة',
+  },
+  tabStudents: {
+    pt: 'Alunas & Pesquisa',
+    en: 'Students',
+    es: 'Estudiantes',
+    fr: 'Étudiantes',
+    de: 'Studierende',
+    zh: '学生研究员',
+    ar: 'الباحثات والطالبات',
+  },
+  headingProfessors: {
+    pt: 'Equipe de Professores',
+    en: 'Faculty & Advisors',
+    es: 'Equipo de Profesores',
+    fr: 'Équipe Enseignante',
+    de: 'Professorenteam',
+    zh: '教授团队',
+    ar: 'هيئة التدريس والإشراف',
+  },
+  headingStudents: {
+    pt: 'Equipe de Alunas & Pesquisadoras',
+    en: 'Student Researchers',
+    es: 'Equipo de Estudiantes e Investigadoras',
+    fr: 'Étudiantes-Chercheuses',
+    de: 'Studentische Forscherinnen',
+    zh: '学生研究团队',
+    ar: 'فريق الطالبات والباحثات',
+  },
+  copied: {
+    pt: 'Copiado',
+    en: 'Copied',
+    es: 'Copiado',
+    fr: 'Copié',
+    de: 'Kopiert',
+    zh: '已复制',
+    ar: 'تم النسخ',
+  },
+  footerBannerTitle: {
+    pt: 'Conheça nossos projetos abertos no GitHub',
+    en: 'Explore our open-source projects on GitHub',
+    es: 'Conoce nuestros proyectos abiertos en GitHub',
+    fr: 'Découvrez nos projets open-source sur GitHub',
+    de: 'Entdecken Sie unsere Open-Source-Projekte auf GitHub',
+    zh: '在 GitHub 上探索我们的开源项目',
+    ar: 'استكشف مشاريعنا مفتوحة المصدر على GitHub',
+  },
+  footerBannerSub: {
+    pt: 'Repositórios, firmwares, ferramentas e trabalhos desenvolvidos na organização ROBOLDO-UERN.',
+    en: 'Repositories, firmware, tools, and research developed within the ROBOLDO-UERN organization.',
+    es: 'Repositorios, firmware, herramientas e investigaciones en la organización ROBOLDO-UERN.',
+    fr: 'Dépôts, firmwares, outils et travaux développés au sein de l’organisation ROBOLDO-UERN.',
+    de: 'Repositories, Firmware, Werkzeuge und Forschungsarbeiten in der Organisation ROBOLDO-UERN.',
+    zh: 'ROBOLDO-UERN 组织下的开源代码库、固件、工具与研究成果。',
+    ar: 'المستودعات البرمجية والأنظمة المدمجة والأدوات المطورة ضمن منظمة ROBOLDO-UERN.',
+  },
+  footerCta: {
+    pt: 'Acessar organização GitHub',
+    en: 'Visit GitHub organization',
+    es: 'Visitar organización GitHub',
+    fr: 'Voir l’organisation GitHub',
+    de: 'GitHub-Organisation öffnen',
+    zh: '访问 GitHub 组织',
+    ar: 'زيارة منظمة GitHub',
+  },
+};
+
+export const ABOUT_HIGHLIGHTS: { id: string; accent: 'blue' | 'yellow'; title: MultiText; desc: MultiText }[] = [
+  {
+    id: 'ensino',
+    accent: 'blue',
+    title: {
+      pt: 'Ensino Experimental',
+      en: 'Experimental Teaching',
+      es: 'Enseñanza Experimental',
+      fr: 'Enseignement Expérimental',
+      de: 'Experimentelle Lehre',
+      zh: '实验教学',
+      ar: 'التعليم التجريبي',
+    },
+    desc: {
+      pt: 'Prática direta com sensores, robôs móveis e sistemas embarcados.',
+      en: 'Hands-on practice with sensors, mobile robots, and embedded systems.',
+      es: 'Práctica directa con sensores, robots móviles y sistemas embebidos.',
+      fr: 'Pratique concrète avec capteurs, robots mobiles et systèmes embarqués.',
+      de: 'Praxisnahe Arbeit mit Sensorik, mobilen Robotern und Embedded-Systemen.',
+      zh: '结合传感器、移动机器人与嵌入式系统的动手实践。',
+      ar: 'تطبيق عملي مباشر باستخدام المستشعرات والروبوتات والأنظمة المدمجة.',
+    },
+  },
+  {
+    id: 'pesquisa',
+    accent: 'yellow',
+    title: {
+      pt: 'Produção Científica',
+      en: 'Scientific Output',
+      es: 'Producción Científica',
+      fr: 'Production Scientifique',
+      de: 'Wissenschaftliche Forschung',
+      zh: '学术科研',
+      ar: 'الإنتاج العلمي',
+    },
+    desc: {
+      pt: 'Iniciação científica, mestrado e publicações em periódicos e congressos.',
+      en: 'Undergraduate research, M.Sc. theses, and peer-reviewed publications.',
+      es: 'Iniciación científica, maestría y artículos en congresos y revistas.',
+      fr: 'Initiation scientifique, master et publications internationales.',
+      de: 'Forschungsprojekte, Masterarbeiten und internationale Publikationen.',
+      zh: '涵盖本科科研、硕士培养及国内外期刊会议论文发表。',
+      ar: 'أبحاث جامعية ورسائل ماجستير ومنشورات علمية محكّمة.',
+    },
+  },
+  {
+    id: 'extensao',
+    accent: 'yellow',
+    title: {
+      pt: 'Extensão & Escolas',
+      en: 'School Outreach',
+      es: 'Extensión Escolar',
+      fr: 'Ouverture Scolaire',
+      de: 'Schulkooperationen',
+      zh: '教育科普推广',
+      ar: 'التواصل مع المدارس',
+    },
+    desc: {
+      pt: 'Oficinas, kits de baixo custo e inclusão tecnológica na rede pública.',
+      en: 'Workshops, low-cost kits, and tech inclusion across public schools.',
+      es: 'Talleres, kits de bajo costo e inclusión tecnológica en escuelas públicas.',
+      fr: 'Ateliers, kits à bas coût et inclusion numérique dans les écoles publiques.',
+      de: 'Workshops, kostengünstige Robotik-Kits und Inklusion an Schulen.',
+      zh: '面向公立学校开展机器人工作坊、低成本套件与科技普惠活动。',
+      ar: 'ورش عمل وحقائب روبوتية منخفضة التكلفة لدعم المدارس الحكومية.',
+    },
+  },
+  {
+    id: 'aberto',
+    accent: 'blue',
+    title: {
+      pt: 'Ciência Aberta',
+      en: 'Open Science',
+      es: 'Ciencia Abierta',
+      fr: 'Science Ouverte',
+      de: 'Offene Wissenschaft',
+      zh: '开源科学',
+      ar: 'العلم المفتوح',
+    },
+    desc: {
+      pt: 'Modelagem 3D, hardware replicável e código compartilhado abertamente.',
+      en: '3D printable designs, replicable hardware, and openly shared code.',
+      es: 'Impresión 3D, hardware replicable y código compartido abiertamente.',
+      fr: 'Impression 3D, matériel réplicable et code partagé librement.',
+      de: '3D-Druck, reproduzierbare Hardware und frei verfügbarer Quellcode.',
+      zh: '3D 打印结构、可复现硬件与完全开放共享的源代码。',
+      ar: 'تصاميم ثلاثية الأبعاد وعتاد قابل لإعادة البناء وبرمجيات مفتوحة.',
+    },
+  },
+];
 
 export interface FocusItem {
   id: string;
+  num: string;
+  image: string;
   visualType: 'edu' | 'ai' | 'rover' | 'inclusion' | 'maker' | 'graphics';
-  theme: 'blue' | 'yellow' | 'sky' | 'amber' | 'indigo' | 'gold';
-  badge: BiText;
-  title: BiText;
-  tagline: BiText;
-  metrics: BiText;
-  tags: BiText[];
+  accent: 'blue' | 'yellow';
+  title: MultiText;
+  tagline: MultiText;
+  keywords: MultiText[];
 }
+
+export const FOCUS_AREAS: FocusItem[] = [
+  {
+    id: 'edu-social',
+    num: '01',
+    image: './gallery/lar-library-team.webp',
+    visualType: 'edu',
+    accent: 'blue',
+    title: {
+      pt: 'Robótica Educacional & Social',
+      en: 'Educational & Social Robotics',
+      es: 'Robótica Educativa y Social',
+      fr: 'Robotique Éducative et Sociale',
+      de: 'Bildungs- und Sozialrobotik',
+      zh: '教育与社交机器人',
+      ar: 'الروبوتات التعليمية والاجتماعية',
+    },
+    tagline: {
+      pt: 'Kits acessíveis e robôs interativos que apoiam o ensino, a empatia e a aprendizagem ativa.',
+      en: 'Accessible kits and interactive robots supporting teaching, empathy, and active learning.',
+      es: 'Kits accesibles y robots interactivos que impulsan la enseñanza y el aprendizaje activo.',
+      fr: 'Kits accessibles et robots interactifs favorisant l’enseignement et l’apprentissage actif.',
+      de: 'Zugängliche Kits und interaktive Roboter für aktives, spielerisches Lernen.',
+      zh: '打造低门槛套件与互动机器人，激发课堂参与感与主动学习。',
+      ar: 'حقائب ميسّرة وروبوتات تفاعلية تدعم التدريس والتعلم النشط.',
+    },
+    keywords: [
+      { pt: 'Kits de Baixo Custo', en: 'Low-Cost Kits', es: 'Kits Accesibles', fr: 'Kits Abordables', de: 'Low-Cost-Kits', zh: '低成本套件', ar: 'حقائب منخفضة التكلفة' },
+      { pt: 'Interação Humano-Robô', en: 'Human-Robot Interaction', es: 'Interacción Humano-Robot', fr: 'Interaction Humain-Robot', de: 'Mensch-Roboter-Interaktion', zh: '人机交互', ar: 'التفاعل بين الإنسان والروبوت' },
+    ],
+  },
+  {
+    id: 'ai-vision',
+    num: '02',
+    image: './gallery/lar-group-full.webp',
+    visualType: 'ai',
+    accent: 'yellow',
+    title: {
+      pt: 'Inteligência Artificial & Visão',
+      en: 'Artificial Intelligence & Vision',
+      es: 'Inteligencia Artificial y Visión',
+      fr: 'Intelligence Artificielle & Vision',
+      de: 'Künstliche Intelligenz & Vision',
+      zh: '人工智能与计算机视觉',
+      ar: 'الذكاء الاصطناعي والرؤية الحاسوبية',
+    },
+    tagline: {
+      pt: 'Reconhecimento visual, aprendizado profundo, síntese de voz e percepção inteligente do ambiente.',
+      en: 'Visual recognition, deep learning, speech synthesis, and intelligent scene perception.',
+      es: 'Reconocimiento visual, aprendizaje profundo, voz y percepción inteligente del entorno.',
+      fr: 'Reconnaissance visuelle, apprentissage profond, synthèse vocale et perception.',
+      de: ' Objekterkennung, Deep Learning, Sprachsynthese und intelligente Wahrnehmung.',
+      zh: '融合视觉识别、深度学习、语音合成与环境语义感知。',
+      ar: 'التعرف البصري والتعلم العميق وتوليد الكلام والإدراك الذكي للبيئة.',
+    },
+    keywords: [
+      { pt: 'Visão Computacional', en: 'Computer Vision', es: 'Visión Artificial', fr: 'Vision par Ordinateur', de: 'Computer Vision', zh: '计算机视觉', ar: 'الرؤية الحاسوبية' },
+      { pt: 'Deep Learning', en: 'Deep Learning', es: 'Deep Learning', fr: 'Apprentissage Profond', de: 'Deep Learning', zh: '深度学习', ar: 'التعلم العميق' },
+    ],
+  },
+  {
+    id: 'mobile-rovers',
+    num: '03',
+    image: './gallery/lar-lab-rovers.webp',
+    visualType: 'rover',
+    accent: 'blue',
+    title: {
+      pt: 'Robótica Móvel & Autonomia',
+      en: 'Mobile Robotics & Autonomy',
+      es: 'Robótica Móvil y Autonomía',
+      fr: 'Robotique Mobile & Autonomie',
+      de: 'Mobile Robotik & Autonomie',
+      zh: '移动机器人与自主导航',
+      ar: 'الروبوتات المتنقلة والملاحة الذاتية',
+    },
+    tagline: {
+      pt: 'Mapeamento 2D/3D, fusão de sensores e navegação autônoma segura em espaços compartilhados.',
+      en: '2D/3D mapping, sensor fusion, and safe autonomous navigation in shared human spaces.',
+      es: 'Mapeo 2D/3D, fusión sensorial y navegación autónoma segura en espacios compartidos.',
+      fr: 'Cartographie 2D/3D, fusion de capteurs et navigation autonome sécurisée.',
+      de: '2D/3D-Kartierung, Sensorfusion und sichere autonome Navigation.',
+      zh: '研究二维/三维建图、多传感器融合与人机共融空间的安全导航。',
+      ar: 'رسم الخرائط ثنائية وثلاثية الأبعاد ودمج المستشعرات والملاحة الآمنة.',
+    },
+    keywords: [
+      { pt: 'Mapeamento & SLAM', en: 'Mapping & SLAM', es: 'Mapeo y SLAM', fr: 'Cartographie & SLAM', de: 'SLAM & Kartierung', zh: 'SLAM 建图', ar: 'رسم الخرائط SLAM' },
+      { pt: 'Navegação Social', en: 'Social Navigation', es: 'Navegación Social', fr: 'Navigation Sociale', de: 'Soziale Navigation', zh: '社交导航', ar: 'الملاحة الاجتماعية' },
+    ],
+  },
+  {
+    id: 'inclusion',
+    num: '04',
+    image: './gallery/lar-library-wide.webp',
+    visualType: 'inclusion',
+    accent: 'yellow',
+    title: {
+      pt: 'Tecnologias Assistivas & Inclusão',
+      en: 'Assistive Tech & Inclusion',
+      es: 'Tecnologías Asistivas e Inclusión',
+      fr: 'Technologies d’Assistance & Inclusion',
+      de: 'Assistenztechnologie & Inklusion',
+      zh: '辅助技术与融合教育',
+      ar: 'التقنيات المساعدة والتعليم الشامل',
+    },
+    tagline: {
+      pt: 'Jogos educativos acessíveis, comunicação alternativa e ferramentas de apoio à acessibilidade.',
+      en: 'Accessible educational games, augmentative communication, and assistive mobility tools.',
+      es: 'Juegos educativos accesibles, comunicación alternativa y apoyo a la inclusión.',
+      fr: 'Jeux éducatifs accessibles, communication alternative et outils d’inclusion.',
+      de: 'Barrierefreie Lernspiele, unterstützte Kommunikation und inklusive Werkzeuge.',
+      zh: '开发无障碍教育游戏、辅助沟通工具与残障友好型技术方案。',
+      ar: 'ألعاب تعليمية ميسّرة وتواصل بديل وأدوات تقنية لدعم ذوي الاحتياجات.',
+    },
+    keywords: [
+      { pt: 'Educação Inclusiva', en: 'Inclusive Education', es: 'Educación Inclusiva', fr: 'Éducation Inclusive', de: 'Inklusive Bildung', zh: '融合教育', ar: 'التعليم الشامل' },
+      { pt: 'Acessibilidade', en: 'Accessibility', es: 'Accesibilidad', fr: 'Accessibilité', de: 'Barrierefreiheit', zh: '无障碍设计', ar: 'إمكانية الوصول' },
+    ],
+  },
+  {
+    id: 'embedded-maker',
+    num: '05',
+    image: './gallery/lar-corridor.webp',
+    visualType: 'maker',
+    accent: 'blue',
+    title: {
+      pt: 'Sistemas Embarcados & Prototipagem 3D',
+      en: 'Embedded Systems & 3D Prototyping',
+      es: 'Sistemas Embebidos y Prototipado 3D',
+      fr: 'Systèmes Embarqués & Impression 3D',
+      de: 'Eingebettete Systeme & 3D-Prototyping',
+      zh: '嵌入式系统与 3D 原型制造',
+      ar: 'الأنظمة المدمجة والطباعة ثلاثية الأبعاد',
+    },
+    tagline: {
+      pt: 'Microcontroladores, Internet das Coisas, impressão 3D de estruturas mecânicas e automação verde.',
+      en: 'Microcontrollers, IoT connectivity, 3D-printed mechanisms, and sustainable automation.',
+      es: 'Microcontroladores, IoT, impresión 3D de mecanismos y automatización sostenible.',
+      fr: 'Microcontrôleurs, IoT, impression 3D mécanique et automatisation durable.',
+      de: 'Mikrocontroller, IoT, 3D-gedruckte Mechanik und nachhaltige Automatisierung.',
+      zh: '涵盖微控制器开发、物联网通信、机械结构 3D 打印与绿色自动化。',
+      ar: 'المتحكمات الدقيقة وإنترنت الأشياء والطباعة ثلاثية الأبعاد والأتمتة المستدامة.',
+    },
+    keywords: [
+      { pt: 'IoT & Microcontroladores', en: 'IoT & Microcontrollers', es: 'IoT y Hardware', fr: 'IoT & Embarqué', de: 'IoT & Hardware', zh: '物联网硬件', ar: 'إنترنت الأشياء' },
+      { pt: 'Impressão 3D', en: '3D Printing', es: 'Impresión 3D', fr: 'Impression 3D', de: '3D-Druck', zh: '3D 打印', ar: 'طباعة ثلاثية الأبعاد' },
+    ],
+  },
+  {
+    id: 'graphics-sim',
+    num: '06',
+    image: './gallery/lar-lab-team.webp',
+    visualType: 'graphics',
+    accent: 'yellow',
+    title: {
+      pt: 'Computação Gráfica & Modelagem',
+      en: 'Computer Graphics & Modeling',
+      es: 'Computación Gráfica y Modelado',
+      fr: 'Informatique Graphique & Modélisation',
+      de: 'Computergrafik & Modellierung',
+      zh: '计算机图形学与科学建模',
+      ar: 'الرسوميات الحاسوبية والنمذجة العلمية',
+    },
+    tagline: {
+      pt: 'Simuladores tridimensionais, processamento digital de imagens e modelos em biologia computacional.',
+      en: '3D simulation environments, digital image processing, and computational biology models.',
+      es: 'Simuladores 3D, procesamiento digital de imágenes y biología computacional.',
+      fr: 'Simulateurs 3D, traitement d’images numériques et biologie computationnelle.',
+      de: '3D-Simulationen, digitale Bildverarbeitung und computergestützte Biologie.',
+      zh: '构建三维仿真环境、数字图像处理算法与计算生物学模型。',
+      ar: 'بيئات المحاكاة ثلاثية الأبعاد ومعالجة الصور الرقمية والبيولوجيا الحاسوبية.',
+    },
+    keywords: [
+      { pt: 'Simulação 3D', en: '3D Simulation', es: 'Simulación 3D', fr: 'Simulation 3D', de: '3D-Simulation', zh: '三维仿真', ar: 'محاكاة ثلاثية الأبعاد' },
+      { pt: 'Processamento de Imagens', en: 'Image Processing', es: 'Procesamiento de Imágenes', fr: 'Traitement d’Images', de: 'Bildverarbeitung', zh: '图像处理', ar: 'معالجة الصور' },
+    ],
+  },
+];
 
 export interface TeamMember {
   id: string;
@@ -25,207 +779,48 @@ export interface TeamMember {
   fullName: string;
   initials: string;
   photo?: string;
-  roleBadge: BiText;
-  headline: BiText;
-  tags: BiText[];
+  role: MultiText;
+  summary: MultiText;
+  areas: MultiText[];
   email?: string;
-  links: {
-    label: string;
-    url: string;
-    kind: 'github' | 'lattes' | 'orcid';
-  }[];
+  links: { label: string; url: string }[];
 }
-
-export interface GalleryItem {
-  id: string;
-  src: string;
-  tag: BiText;
-  title: BiText;
-}
-
-export const HERO_METRICS: { value: string; label: BiText; accent: 'blue' | 'yellow' }[] = [
-  { value: '2019', label: { pt: 'Fundação na UERN', en: 'Founded at UERN' }, accent: 'blue' },
-  { value: '6', label: { pt: 'Focos de Pesquisa', en: 'Research Tracks' }, accent: 'yellow' },
-  { value: 'DCC', label: { pt: 'Campus Natal / RN', en: 'Natal Campus' }, accent: 'blue' },
-  { value: '100%', label: { pt: 'Ciência Aberta', en: 'Open Science' }, accent: 'yellow' },
-];
-
-export const ABOUT_VISUAL_CARDS: {
-  id: string;
-  icon: 'cap' | 'flask' | 'heart' | 'cpu';
-  tone: 'blue' | 'yellow';
-  title: BiText;
-  caption: BiText;
-}[] = [
-  {
-    id: 'ensino',
-    icon: 'cap',
-    tone: 'blue',
-    title: { pt: 'Ensino na Prática', en: 'Hands-on Learning' },
-    caption: {
-      pt: 'Aulas vivas onde teoria da computação vira movimento, sensores e protótipos.',
-      en: 'Living classrooms turning computing theory into motion, sensors, and prototypes.',
-    },
-  },
-  {
-    id: 'pesquisa',
-    icon: 'flask',
-    tone: 'yellow',
-    title: { pt: 'Pesquisa Científica', en: 'Scientific Research' },
-    caption: {
-      pt: 'Artigos, iniciação científica e mestrado com reconhecimento nacional e internacional.',
-      en: 'Publications, undergraduate research, and graduate studies recognized worldwide.',
-    },
-  },
-  {
-    id: 'inclusao',
-    icon: 'heart',
-    tone: 'blue',
-    title: { pt: 'Extensão & Inclusão', en: 'Outreach & Inclusion' },
-    caption: {
-      pt: 'Oficinas em escolas públicas e tecnologias acessíveis pensadas para todos.',
-      en: 'Public school workshops and accessible technologies designed for everyone.',
-    },
-  },
-  {
-    id: 'maker',
-    icon: 'cpu',
-    tone: 'yellow',
-    title: { pt: 'Cultura Maker Aberta', en: 'Open Maker Culture' },
-    caption: {
-      pt: 'Impressão 3D, robôs de baixo custo e código livre compartilhado no GitHub.',
-      en: '3D printing, low-cost kits, and open-source code shared on GitHub.',
-    },
-  },
-];
-
-export const FOCUS_AREAS: FocusItem[] = [
-  {
-    id: 'edu-social',
-    visualType: 'edu',
-    theme: 'blue',
-    badge: { pt: 'Educação & Interação', en: 'Education & HRI' },
-    title: { pt: 'Robótica Educacional & Social', en: 'Educational & Social Robotics' },
-    tagline: {
-      pt: 'Kits robóticos acessíveis e robôs interativos que tornam o aprendizado mais lúdico, afetivo e próximo dos estudantes.',
-      en: 'Accessible robotic kits and interactive robots making classroom learning playful and engaging.',
-    },
-    metrics: { pt: 'Escolas • Kits de Baixo Custo • IHR', en: 'Schools • Low-Cost Kits • HRI' },
-    tags: [
-      { pt: 'Robótica na Escola', en: 'Classroom Robotics' },
-      { pt: 'Interação Humano-Robô', en: 'Human-Robot Interaction' },
-      { pt: 'Computação Afetiva', en: 'Affective Computing' },
-    ],
-  },
-  {
-    id: 'ai-vision',
-    visualType: 'ai',
-    theme: 'yellow',
-    badge: { pt: 'Cognição & Visão', en: 'Cognition & Vision' },
-    title: { pt: 'Inteligência Artificial & Visão', en: 'Artificial Intelligence & Vision' },
-    tagline: {
-      pt: 'Reconhecimento de imagens em tempo real, aprendizado profundo, síntese de voz natural e tomada de decisão inteligente.',
-      en: 'Real-time visual recognition, deep learning, natural voice synthesis, and smart decision-making.',
-    },
-    metrics: { pt: 'Deep Learning • Visão • Voz', en: 'Deep Learning • Vision • Voice' },
-    tags: [
-      { pt: 'Visão Computacional', en: 'Computer Vision' },
-      { pt: 'Machine Learning', en: 'Machine Learning' },
-      { pt: 'Processamento de Voz', en: 'Speech Processing' },
-    ],
-  },
-  {
-    id: 'mobile-rovers',
-    visualType: 'rover',
-    theme: 'sky',
-    badge: { pt: 'Autonomia', en: 'Autonomy' },
-    title: { pt: 'Robótica Móvel & Navegação', en: 'Mobile Robotics & Navigation' },
-    tagline: {
-      pt: 'Rovers autônomos que mapeiam ambientes em 2D/3D, fundem sensores e se locomovem com segurança entre pessoas.',
-      en: 'Autonomous rovers mapping 2D/3D spaces, fusing sensors, and navigating safely around people.',
-    },
-    metrics: { pt: 'Mapeamento 2D/3D • Sensores • SLAM', en: '2D/3D Mapping • Sensors • SLAM' },
-    tags: [
-      { pt: 'Mapeamento Robótico', en: 'Robotic Mapping' },
-      { pt: 'Fusão Sensorial', en: 'Sensor Fusion' },
-      { pt: 'Navegação Social', en: 'Social Navigation' },
-    ],
-  },
-  {
-    id: 'inclusion',
-    visualType: 'inclusion',
-    theme: 'amber',
-    badge: { pt: 'Impacto Social', en: 'Social Impact' },
-    title: { pt: 'Tecnologias Assistivas & Inclusão', en: 'Assistive Tech & Inclusion' },
-    tagline: {
-      pt: 'Jogos educativos acessíveis, apoio à locomoção de pessoas com deficiência visual e comunicação inclusiva.',
-      en: 'Accessible educational games, mobility tools for the visually impaired, and inclusive communication.',
-    },
-    metrics: { pt: 'Acessibilidade • Jogos • Inclusão', en: 'Accessibility • Games • Inclusion' },
-    tags: [
-      { pt: 'Educação Inclusiva', en: 'Inclusive Education' },
-      { pt: 'Jogos Sérios', en: 'Serious Games' },
-      { pt: 'Acessibilidade', en: 'Accessibility' },
-    ],
-  },
-  {
-    id: 'embedded-maker',
-    visualType: 'maker',
-    theme: 'indigo',
-    badge: { pt: 'Hardware & IoT', en: 'Hardware & IoT' },
-    title: { pt: 'Sistemas Embarcados & Maker 3D', en: 'Embedded Systems & 3D Maker' },
-    tagline: {
-      pt: 'Do desenho 3D e impressão de peças nas bancadas até microcontroladores, automação IoT e tecnologia verde.',
-      en: 'From 3D modeling and in-lab printing to microcontrollers, IoT automation, and green tech.',
-    },
-    metrics: { pt: 'Impressão 3D • ESP32/Arduino • IoT', en: '3D Printing • Microcontrollers • IoT' },
-    tags: [
-      { pt: 'Prototipagem 3D', en: '3D Prototyping' },
-      { pt: 'Internet das Coisas', en: 'Internet of Things' },
-      { pt: 'Automação Verde', en: 'Green Automation' },
-    ],
-  },
-  {
-    id: 'graphics-sim',
-    visualType: 'graphics',
-    theme: 'gold',
-    badge: { pt: 'Simulação & Dados', en: 'Simulation & Data' },
-    title: { pt: 'Computação Gráfica & Modelagem', en: 'Computer Graphics & Modeling' },
-    tagline: {
-      pt: 'Ambientes virtuais 3D, gêmeos digitais, processamento de imagens científicas e modelos computacionais.',
-      en: 'Virtual 3D environments, digital twins, scientific image processing, and computational modeling.',
-    },
-    metrics: { pt: 'Simulação 3D • Imagens • Ciência', en: '3D Simulation • Imaging • Science' },
-    tags: [
-      { pt: 'Simuladores 3D', en: '3D Simulators' },
-      { pt: 'Processamento de Imagens', en: 'Image Processing' },
-      { pt: 'Biologia Computacional', en: 'Computational Biology' },
-    ],
-  },
-];
 
 export const TEAM_MEMBERS: TeamMember[] = [
-  // PROFESSORES
   {
     id: 'raul-paradeda',
     group: 'professor',
     name: 'Raul Paradeda',
     fullName: 'Prof. Dr. Raul Benites Paradeda',
     initials: 'RP',
-    roleBadge: { pt: 'Professor • DCC / UERN', en: 'Professor • DCC / UERN' },
-    headline: {
-      pt: 'Doutor pelo IST / Univ. de Lisboa • Robótica Social, Computação Afetiva & Jogos',
-      en: 'Ph.D. (IST / Univ. of Lisbon) • Social Robotics, Affective Computing & Games',
+    photo: './team/raul-paradeda.jpg',
+    role: {
+      pt: 'Professor Pesquisador • DCC / UERN',
+      en: 'Faculty Researcher • DCC / UERN',
+      es: 'Profesor Investigador • DCC / UERN',
+      fr: 'Professeur-Chercheur • DCC / UERN',
+      de: 'Professor & Forscher • DCC / UERN',
+      zh: '教授 · 研究员（UERN 计算机系）',
+      ar: 'أستاذ باحث • قسم علوم الحاسوب / UERN',
     },
-    tags: [
-      { pt: 'Robótica Social', en: 'Social Robotics' },
-      { pt: 'Computação Afetiva', en: 'Affective Computing' },
-      { pt: 'IHR', en: 'HRI' },
+    summary: {
+      pt: 'Doutor pelo IST / Universidade de Lisboa. Pesquisa Robótica Social, Computação Afetiva, Interação Humano-Robô e Jogos Digitais.',
+      en: 'Ph.D. from IST / University of Lisbon. Researches Social Robotics, Affective Computing, Human-Robot Interaction, and Digital Games.',
+      es: 'Doctor por el IST / Universidad de Lisboa. Investiga Robótica Social, Computación Afectiva, Interacción Humano-Robot y Juegos.',
+      fr: 'Docteur de l’IST / Université de Lisbonne. Recherche en Robotique Sociale, Informatique Affective, IHR et Jeux Sérieux.',
+      de: 'Promotion am IST / Universität Lissabon. Forschung zu Sozialrobotik, Affective Computing, Mensch-Roboter-Interaktion und Games.',
+      zh: '里斯本大学高等技术学院博士，研究社交机器人、情感计算、人机交互与数字游戏。',
+      ar: 'دكتوراه من جامعة لشبونة. يبحث في الروبوتات الاجتماعية والحوسبة العاطفية والتفاعل بين الإنسان والروبوت.',
+    },
+    areas: [
+      { pt: 'Robótica Social', en: 'Social Robotics', es: 'Robótica Social', fr: 'Robotique Sociale', de: 'Sozialrobotik', zh: '社交机器人', ar: 'الروبوتات الاجتماعية' },
+      { pt: 'Computação Afetiva', en: 'Affective Computing', es: 'Computación Afectiva', fr: 'Informatique Affective', de: 'Affective Computing', zh: '情感计算', ar: 'الحوسبة العاطفية' },
+      { pt: 'IHR', en: 'HRI', es: 'IHR', fr: 'IHR', de: 'HRI', zh: '人机交互', ar: 'تفاعل إنسان-روبوت' },
     ],
     email: 'raulparadeda@uern.br',
     links: [
-      { label: 'Lattes', url: 'http://buscatextual.cnpq.br/buscatextual/visualizacv.do?id=K4777175U4', kind: 'lattes' },
-      { label: 'GitHub', url: 'https://github.com/RParadeda', kind: 'github' },
+      { label: 'Lattes', url: 'http://buscatextual.cnpq.br/buscatextual/visualizacv.do?id=K4777175U4' },
+      { label: 'GitHub', url: 'https://github.com/RParadeda' },
     ],
   },
   {
@@ -234,20 +829,34 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Anderson Abner',
     fullName: 'Prof. Dr. Anderson Abner de S. Souza',
     initials: 'AA',
-    roleBadge: { pt: 'Coordenador do LAR', en: 'LAR Coordinator' },
-    headline: {
-      pt: 'Doutor pela UFRN • Robótica Móvel, Visão Computacional & Robótica Educacional',
-      en: 'Ph.D. (UFRN) • Mobile Robotics, Computer Vision & Educational Robotics',
+    photo: './team/anderson-abner.jpg',
+    role: {
+      pt: 'Coordenador do LAR • DCC / UERN',
+      en: 'LAR Coordinator • DCC / UERN',
+      es: 'Coordinador del LAR • DCC / UERN',
+      fr: 'Coordinateur du LAR • DCC / UERN',
+      de: 'Koordinator des LAR • DCC / UERN',
+      zh: '实验室主任 · 教授（UERN 计算机系）',
+      ar: 'منسق مختبر LAR • قسم علوم الحاسوب / UERN',
     },
-    tags: [
-      { pt: 'Robótica Móvel', en: 'Mobile Robotics' },
-      { pt: 'Visão Computacional', en: 'Computer Vision' },
-      { pt: 'Embarcados', en: 'Embedded' },
+    summary: {
+      pt: 'Doutor em Eng. Elétrica e de Computação pela UFRN. Atua em Robótica Móvel, Mapeamento 2.5D/3D, Visão Computacional e Robótica Educacional.',
+      en: 'Ph.D. in Electrical & Computer Engineering (UFRN). Focuses on Mobile Robotics, 2.5D/3D Mapping, Computer Vision, and Educational Robotics.',
+      es: 'Doctor en Ing. Eléctrica y de Computación (UFRN). Investiga Robótica Móvil, Mapeo 2.5D/3D, Visión Artificial y Robótica Educativa.',
+      fr: 'Docteur en Génie Électrique et Informatique (UFRN). Spécialiste en Robotique Mobile, Cartographie 3D, Vision et Robotique Éducative.',
+      de: 'Promotion in Elektro- und Computertechnik (UFRN). Mobile Robotik, 2.5D/3D-Kartierung, Computer Vision und Bildungsrobotik.',
+      zh: '北里奥格兰德联邦大学电气与计算机工程博士，深耕移动机器人、三维建图、计算机视觉与教育机器人。',
+      ar: 'دكتوراه في الهندسة الكهربائية والحاسوب (UFRN). متخصص في الروبوتات المتنقلة والرؤية الحاسوبية والروبوتات التعليمية.',
+    },
+    areas: [
+      { pt: 'Robótica Móvel', en: 'Mobile Robotics', es: 'Robótica Móvil', fr: 'Robotique Mobile', de: 'Mobile Robotik', zh: '移动机器人', ar: 'الروبوتات المتنقلة' },
+      { pt: 'Visão Computacional', en: 'Computer Vision', es: 'Visión Artificial', fr: 'Vision', de: 'Computer Vision', zh: '计算机视觉', ar: 'الرؤية الحاسوبية' },
+      { pt: 'Embarcados', en: 'Embedded Systems', es: 'Embebidos', fr: 'Embarqué', de: 'Embedded', zh: '嵌入式系统', ar: 'الأنظمة المدمجة' },
     ],
     email: 'andersonabner@uern.br',
     links: [
-      { label: 'Lattes', url: 'http://lattes.cnpq.br/2563070123322776', kind: 'lattes' },
-      { label: 'ORCID', url: 'https://orcid.org/0000-0002-7735-5630', kind: 'orcid' },
+      { label: 'Lattes', url: 'http://lattes.cnpq.br/2563070123322776' },
+      { label: 'ORCID', url: 'https://orcid.org/0000-0002-7735-5630' },
     ],
   },
   {
@@ -256,19 +865,33 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Wilfredo Blanco',
     fullName: 'Prof. Dr. Wilfredo Blanco Figuerola',
     initials: 'WB',
-    roleBadge: { pt: 'Professor • DCC / UERN', en: 'Professor • DCC / UERN' },
-    headline: {
-      pt: 'Doutor pela UFRN & Pós-Doc (FSU) • Computação Gráfica, Deep Learning & Imagens',
-      en: 'Ph.D. (UFRN) & Postdoc (FSU) • Computer Graphics, Deep Learning & Imaging',
+    photo: './team/wilfredo-blanco.jpg',
+    role: {
+      pt: 'Professor Pesquisador • DCC / UERN',
+      en: 'Faculty Researcher • DCC / UERN',
+      es: 'Profesor Investigador • DCC / UERN',
+      fr: 'Professeur-Chercheur • DCC / UERN',
+      de: 'Professor & Forscher • DCC / UERN',
+      zh: '教授 · 研究员（UERN 计算机系）',
+      ar: 'أستاذ باحث • قسم علوم الحاسوب / UERN',
     },
-    tags: [
-      { pt: 'Computação Gráfica', en: 'Computer Graphics' },
-      { pt: 'Deep Learning', en: 'Deep Learning' },
-      { pt: 'Bioinformática', en: 'Bioinformatics' },
+    summary: {
+      pt: 'Doutor pela UFRN com Pós-Doutorado na Florida State University (EUA). Pesquisa Computação Gráfica, Processamento de Imagens, Deep Learning e Bioinformática.',
+      en: 'Ph.D. (UFRN) and Postdoc at Florida State University (USA). Researches Computer Graphics, Image Processing, Deep Learning, and Bioinformatics.',
+      es: 'Doctor (UFRN) y Posdoctorado en Florida State University. Investiga Computación Gráfica, Procesamiento de Imágenes, Deep Learning y Bioinformática.',
+      fr: 'Docteur (UFRN) et Post-doctorat à Florida State University. Recherche en Informatique Graphique, Traitement d’Images, Deep Learning et Bio-informatique.',
+      de: 'Promotion (UFRN) und Postdoc an der Florida State University. Computergrafik, Bildverarbeitung, Deep Learning und Bioinformatik.',
+      zh: 'UFRN 博士、美国佛罗里达州立大学博士后，研究计算机图形学、图像处理、深度学习与生物信息学。',
+      ar: 'دكتوراه من UFRN وما بعد الدكتوراه بجامعة ولاية فلوريدا. يبحث في الرسوميات الحاسوبية والتعلم العميق والمعلوماتية الحيوية.',
+    },
+    areas: [
+      { pt: 'Computação Gráfica', en: 'Computer Graphics', es: 'Computación Gráfica', fr: 'Infographie', de: 'Computergrafik', zh: '计算机图形学', ar: 'الرسوميات الحاسوبية' },
+      { pt: 'Deep Learning', en: 'Deep Learning', es: 'Deep Learning', fr: 'Deep Learning', de: 'Deep Learning', zh: '深度学习', ar: 'التعلم العميق' },
+      { pt: 'Bioinformática', en: 'Bioinformatics', es: 'Bioinformática', fr: 'Bio-informatique', de: 'Bioinformatik', zh: '生物信息学', ar: 'المعلوماتية الحيوية' },
     ],
     email: 'wilfredoblanco@uern.br',
     links: [
-      { label: 'Lattes', url: 'http://lattes.cnpq.br/9912829629195282', kind: 'lattes' },
+      { label: 'Lattes', url: 'http://lattes.cnpq.br/9912829629195282' },
     ],
   },
 
@@ -279,19 +902,33 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Artemísia Kimberlly',
     fullName: 'Artemísia Kimberlly Marques da Silva',
     initials: 'AK',
-    roleBadge: { pt: 'Mestranda & Pesquisadora', en: 'M.Sc. Researcher' },
-    headline: {
-      pt: 'Mestranda em Ciência da Computação • IA, Sistemas Embarcados, Full Stack & HRI',
-      en: 'M.Sc. Student in CS • AI, Embedded IoT, Full Stack & HRI',
+    photo: './team/artemisia.jpg',
+    role: {
+      pt: 'Mestranda & Pesquisadora',
+      en: 'M.Sc. Student & Researcher',
+      es: 'Maestranda e Investigadora',
+      fr: 'Masterante & Chercheuse',
+      de: 'Masterstudentin & Forscherin',
+      zh: '硕士研究生 · 研究员',
+      ar: 'باحثة وطالبة ماجستير',
     },
-    tags: [
-      { pt: 'IA & Voz', en: 'AI & Speech' },
-      { pt: 'IoT & Robótica', en: 'IoT & Robotics' },
-      { pt: 'Full Stack', en: 'Full Stack' },
+    summary: {
+      pt: 'Mestranda em Ciência da Computação (UERN/UFERSA). Atua em Inteligência Artificial, Sistemas Embarcados/IoT, Engenharia Full Stack e Interação Humano-Robô.',
+      en: 'M.Sc. student in Computer Science (UERN/UFERSA). Works on Artificial Intelligence, Embedded IoT, Full Stack Engineering, and Human-Robot Interaction.',
+      es: 'Maestranda en Ciencias de la Computación (UERN/UFERSA). Trabaja en Inteligencia Artificial, IoT Embebido, Full Stack e Interacción Humano-Robot.',
+      fr: 'Étudiante en Master Informatique (UERN/UFERSA). Travaille sur l’IA, l’IoT Embarqué, le Développement Full Stack et l’Interaction Humain-Robot.',
+      de: 'Masterstudentin der Informatik (UERN/UFERSA). Schwerpunkte: KI, Embedded IoT, Full-Stack-Entwicklung und Mensch-Roboter-Interaktion.',
+      zh: '计算机科学硕士研究生，专注于人工智能、嵌入式物联网、全栈研发与人机交互。',
+      ar: 'طالبة ماجستير في علوم الحاسوب، تعمل في الذكاء الاصطناعي وإنترنت الأشياء المدمج والتفاعل بين الإنسان والروبوت.',
+    },
+    areas: [
+      { pt: 'IA & Voz', en: 'AI & Speech', es: 'IA y Voz', fr: 'IA & Voix', de: 'KI & Sprache', zh: '人工智能与语音', ar: 'الذكاء الاصطناعي' },
+      { pt: 'IoT & Embarcados', en: 'Embedded IoT', es: 'IoT Embebido', fr: 'IoT Embarqué', de: 'Embedded IoT', zh: '嵌入式物联网', ar: 'إنترنت الأشياء' },
+      { pt: 'Full Stack', en: 'Full Stack', es: 'Full Stack', fr: 'Full Stack', de: 'Full Stack', zh: '全栈工程', ar: 'تطوير متكامل' },
     ],
     links: [
-      { label: 'GitHub', url: 'https://github.com/Misians', kind: 'github' },
-      { label: 'ORCID', url: 'https://orcid.org/0009-0000-9724-4930', kind: 'orcid' },
+      { label: 'GitHub', url: 'https://github.com/Misians' },
+      { label: 'ORCID', url: 'https://orcid.org/0009-0000-9724-4930' },
     ],
   },
   {
@@ -300,18 +937,31 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Luiziane Paulino',
     fullName: 'Luiziane Paulino dos Santos',
     initials: 'LP',
-    roleBadge: { pt: 'Pesquisadora Discente', en: 'Student Researcher' },
-    headline: {
-      pt: 'Ciência da Computação (UERN) • Interação Humano-Robô, Acessibilidade & Extensão',
-      en: 'Computer Science (UERN) • Human-Robot Interaction, Accessibility & Outreach',
+    role: {
+      pt: 'Mestranda & Pesquisadora',
+      en: 'M.Sc. Student & Researcher',
+      es: 'Maestranda e Investigadora',
+      fr: 'Masterante & Chercheuse',
+      de: 'Masterstudentin & Forscherin',
+      zh: '硕士研究生 · 研究员',
+      ar: 'باحثة وطالبة ماجستير',
     },
-    tags: [
-      { pt: 'Robótica Social', en: 'Social Robotics' },
-      { pt: 'Acessibilidade', en: 'Accessibility' },
-      { pt: 'Extensão', en: 'Outreach' },
+    summary: {
+      pt: 'Estudante de Ciência da Computação na UERN. Pesquisa Interação Humano-Robô, Tecnologias Assistivas, Comunicação Acessível e Extensão Científica.',
+      en: 'Computer Science student at UERN. Researches Human-Robot Interaction, Assistive Technologies, Accessible Communication, and Science Outreach.',
+      es: 'Estudiante de Ciencias de la Computación en la UERN. Investiga Interacción Humano-Robot, Tecnologías Asistivas y Extensión Científica.',
+      fr: 'Étudiante en Informatique à l’UERN. Recherche en Interaction Humain-Robot, Technologies d’Assistance et Médiation Scientifique.',
+      de: 'Informatikstudentin an der UERN. Forschung zu Mensch-Roboter-Interaktion, Assistenztechnologien und Wissenschaftskommunikation.',
+      zh: '计算机科学专业学生，研究人机交互、无障碍辅助技术与科普推广。',
+      ar: 'طالبة علوم حاسوب بجامعة UERN، تبحث في التفاعل بين الإنسان والروبوت والتقنيات المساعدة.',
+    },
+    areas: [
+      { pt: 'Interação Humano-Robô', en: 'HRI', es: 'IHR', fr: 'IHR', de: 'HRI', zh: '人机交互', ar: 'تفاعل إنسان-روبوت' },
+      { pt: 'Acessibilidade', en: 'Accessibility', es: 'Accesibilidad', fr: 'Accessibilité', de: 'Barrierefreiheit', zh: '无障碍技术', ar: 'إمكانية الوصول' },
+      { pt: 'Extensão', en: 'Outreach', es: 'Extensión', fr: 'Médiation', de: 'Transfer', zh: '科普实践', ar: 'خدمة المجتمع' },
     ],
     links: [
-      { label: 'LAR GitHub', url: 'https://github.com/ROBOLDO-UERN', kind: 'github' },
+      { label: 'LAR GitHub', url: 'https://github.com/ROBOLDO-UERN' },
     ],
   },
   {
@@ -320,57 +970,642 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Maria Klara',
     fullName: 'Maria Klara Brito Sena',
     initials: 'MK',
-    roleBadge: { pt: 'Pesquisadora Discente', en: 'Student Researcher' },
-    headline: {
-      pt: 'Ciência da Computação (UERN) • Navegação Social, Percepção Semântica & Pesquisa',
-      en: 'Computer Science (UERN) • Social Navigation, Semantic Perception & Research',
+    photo: './team/klara.jpg',
+    role: {
+      pt: 'Pesquisadora Discente • UERN',
+      en: 'Student Researcher • UERN',
+      es: 'Investigadora Estudiantil • UERN',
+      fr: 'Étudiante-Chercheuse • UERN',
+      de: 'Studentische Forscherin • UERN',
+      zh: '本科研究员（UERN）',
+      ar: 'باحثة جامعية • UERN',
     },
-    tags: [
-      { pt: 'Navegação Social', en: 'Social Navigation' },
-      { pt: 'Percepção Visual', en: 'Visual Perception' },
-      { pt: 'Robótica', en: 'Robotics' },
+    summary: {
+      pt: 'Estudante de Ciência da Computação na UERN. Atua em Navegação Socialmente Consciente, Percepção Semântica e Pesquisa em Robótica Educacional.',
+      en: 'Computer Science student at UERN. Focuses on Socially Aware Navigation, Semantic Perception, and Educational Robotics research.',
+      es: 'Estudiante de Ciencias de la Computación en la UERN. Trabaja en Navegación Socialmente Consciente, Percepción Semántica y Robótica.',
+      fr: 'Étudiante en Informatique à l’UERN. Travaille sur la Navigation Socialement Consciente, la Perception Sémantique et la Robotique.',
+      de: 'Informatikstudentin an der UERN. Schwerpunkte: Sozialbewusste Navigation, Semantische Wahrnehmung und Bildungsrobotik.',
+      zh: '计算机科学专业学生，专注于社交感知导航、语义感知与教育机器人研究。',
+      ar: 'طالبة علوم حاسوب بجامعة UERN، تركز على الملاحة الاجتماعية الواعية والإدراك الدلالي للروبوتات.',
+    },
+    areas: [
+      { pt: 'Navegação Social', en: 'Social Navigation', es: 'Navegación Social', fr: 'Navigation Sociale', de: 'Soziale Navigation', zh: '社交导航', ar: 'الملاحة الاجتماعية' },
+      { pt: 'Percepção Visual', en: 'Semantic Perception', es: 'Percepción Semántica', fr: 'Perception Sémantique', de: 'Wahrnehmung', zh: '语义感知', ar: 'الإدراك البصري' },
+      { pt: 'Robótica', en: 'Robotics', es: 'Robótica', fr: 'Robotique', de: 'Robotik', zh: '机器人学', ar: 'الروبوتات' },
     ],
     links: [
-      { label: 'GitHub', url: 'https://github.com/mklaras', kind: 'github' },
+      { label: 'GitHub', url: 'https://github.com/mklaras' },
+    ],
+  },
+  {
+    id: 'mateus-furtado',
+    group: 'student',
+    name: 'Mateus Furtado',
+    fullName: 'Mateus da Costa Furtado',
+    initials: 'MF',
+    role: {
+      pt: 'Pesquisador Discente • UERN',
+      en: 'Student Researcher • UERN',
+      es: 'Investigador Estudiantil • UERN',
+      fr: 'Étudiant-Chercheur • UERN',
+      de: 'Studentischer Forscher • UERN',
+      zh: '本科研究员（UERN）',
+      ar: 'باحث جامعي • UERN',
+    },
+    summary: {
+      pt: 'Estudante de Ciência da Computação na UERN e integrante do LAR, colaborando em projetos de robótica, sistemas computacionais e pesquisa aplicada.',
+      en: 'Computer Science student at UERN and LAR member, collaborating on robotics, computing systems, and applied research projects.',
+      es: 'Estudiante de Ciencias de la Computación en la UERN e integrante del LAR, colaborando en proyectos de robótica y sistemas computacionales.',
+      fr: 'Étudiant en Informatique à l’UERN et membre du LAR, collaborant à des projets de robotique et de systèmes informatiques.',
+      de: 'Informatikstudent an der UERN und Mitglied des LAR, beteiligt an Projekten in Robotik und Computersystemen.',
+      zh: 'UERN 计算机科学专业学生及 LAR 成员，参与机器人与计算系统应用研究项目。',
+      ar: 'طالب علوم حاسوب بجامعة UERN وعضو في مختبر LAR، يشارك في مشاريع الروبوتات والأنظمة الحاسوبية.',
+    },
+    areas: [
+      { pt: 'Robótica', en: 'Robotics', es: 'Robótica', fr: 'Robotique', de: 'Robotik', zh: '机器人学', ar: 'الروبوتات' },
+      { pt: 'Ciência da Computação', en: 'Computer Science', es: 'Ciencias de la Computación', fr: 'Informatique', de: 'Informatik', zh: '计算机科学', ar: 'علوم الحاسوب' },
+    ],
+    links: [
+      { label: 'LAR GitHub', url: 'https://github.com/ROBOLDO-UERN' },
+    ],
+  },
+  {
+    id: 'jose-junior',
+    group: 'student',
+    name: 'José Junior',
+    fullName: 'José Junior',
+    initials: 'JJ',
+    role: {
+      pt: 'Pesquisador Discente • UERN',
+      en: 'Student Researcher • UERN',
+      es: 'Investigador Estudiantil • UERN',
+      fr: 'Étudiant-Chercheur • UERN',
+      de: 'Studentischer Forscher • UERN',
+      zh: '本科研究员（UERN）',
+      ar: 'باحث جامعي • UERN',
+    },
+    summary: {
+      pt: 'Estudante de Ciência da Computação na UERN e integrante do LAR, atuando no desenvolvimento de protótipos e projetos de pesquisa e extensão.',
+      en: 'Computer Science student at UERN and LAR member, working on prototypes, research, and outreach projects.',
+      es: 'Estudiante de Ciencias de la Computación en la UERN e integrante del LAR, trabajando en prototipos y proyectos de investigación.',
+      fr: 'Étudiant en Informatique à l’UERN et membre du LAR, actif dans le prototypage et les projets de recherche.',
+      de: 'Informatikstudent an der UERN und Mitglied des LAR, tätig in Prototyping und Forschungsprojekten.',
+      zh: 'UERN 计算机科学专业学生及 LAR 成员，参与原型开发与科研项目。',
+      ar: 'طالب علوم حاسوب بجامعة UERN وعضو في مختبر LAR، يعمل في تطوير النماذج الأولية ومشاريع البحث.',
+    },
+    areas: [
+      { pt: 'Robótica', en: 'Robotics', es: 'Robótica', fr: 'Robotique', de: 'Robotik', zh: '机器人学', ar: 'الروبوتات' },
+      { pt: 'Pesquisa & Extensão', en: 'Research & Outreach', es: 'Investigación y Extensión', fr: 'Recherche & Médiation', de: 'Forschung & Transfer', zh: '科研与科普', ar: 'البحث وخدمة المجتمع' },
+    ],
+    links: [
+      { label: 'LAR GitHub', url: 'https://github.com/ROBOLDO-UERN' },
+    ],
+  },
+  {
+    id: 'inacio',
+    group: 'student',
+    name: 'Inácio',
+    fullName: 'Inácio',
+    initials: 'IN',
+    role: {
+      pt: 'Pesquisador Discente • UERN',
+      en: 'Student Researcher • UERN',
+      es: 'Investigador Estudiantil • UERN',
+      fr: 'Étudiant-Chercheur • UERN',
+      de: 'Studentischer Forscher • UERN',
+      zh: '本科研究员（UERN）',
+      ar: 'باحث جامعي • UERN',
+    },
+    summary: {
+      pt: 'Estudante de Ciência da Computação na UERN e integrante do LAR, contribuindo com estudos e desenvolvimento tecnológico no laboratório.',
+      en: 'Computer Science student at UERN and LAR member, contributing to research and technological development in the lab.',
+      es: 'Estudiante de Ciencias de la Computación en la UERN e integrante del LAR, contribuyendo al desarrollo tecnológico en el laboratorio.',
+      fr: 'Étudiant en Informatique à l’UERN et membre du LAR, contribuant aux études et au développement technologique.',
+      de: 'Informatikstudent an der UERN und Mitglied des LAR, beteiligt an Forschung und technologischer Entwicklung im Labor.',
+      zh: 'UERN 计算机科学专业学生及 LAR 成员，参与实验室的技术研发与研究工作。',
+      ar: 'طالب علوم حاسوب بجامعة UERN وعضو في مختبر LAR، يساهم في الدراسات والتطوير التقني بالمختبر.',
+    },
+    areas: [
+      { pt: 'Robótica', en: 'Robotics', es: 'Robótica', fr: 'Robotique', de: 'Robotik', zh: '机器人学', ar: 'الروبوتات' },
+      { pt: 'Desenvolvimento', en: 'Development', es: 'Desarrollo', fr: 'Développement', de: 'Entwicklung', zh: '软件开发', ar: 'التطوير' },
+    ],
+    links: [
+      { label: 'LAR GitHub', url: 'https://github.com/ROBOLDO-UERN' },
+    ],
+  },
+  {
+    id: 'viviane-guadalupe',
+    group: 'student',
+    name: 'Viviane Guadalupe',
+    fullName: 'Viviane Guadalupe',
+    initials: 'VG',
+    role: {
+      pt: 'Pesquisadora Discente • UERN',
+      en: 'Student Researcher • UERN',
+      es: 'Investigadora Estudiantil • UERN',
+      fr: 'Étudiante-Chercheuse • UERN',
+      de: 'Studentische Forscherin • UERN',
+      zh: '本科研究员（UERN）',
+      ar: 'باحثة جامعية • UERN',
+    },
+    summary: {
+      pt: 'Estudante de Ciência da Computação na UERN e integrante do LAR, participando de projetos de pesquisa, robótica e extensão científica.',
+      en: 'Computer Science student at UERN and LAR member, participating in research, robotics, and science outreach projects.',
+      es: 'Estudiante de Ciencias de la Computación en la UERN e integrante del LAR, participando en proyectos de investigación y robótica.',
+      fr: 'Étudiante en Informatique à l’UERN et membre du LAR, participant aux projets de recherche et de robotique.',
+      de: 'Informatikstudentin an der UERN und Mitglied des LAR, beteiligt an Forschungs- und Robotikprojekten.',
+      zh: 'UERN 计算机科学专业学生及 LAR 成员，参与科研、机器人与科学普及项目。',
+      ar: 'طالبة علوم حاسوب بجامعة UERN وعضوة في مختبر LAR، تشارك في مشاريع البحث والروبوتات.',
+    },
+    areas: [
+      { pt: 'Robótica', en: 'Robotics', es: 'Robótica', fr: 'Robotique', de: 'Robotik', zh: '机器人学', ar: 'الروبوتات' },
+      { pt: 'Extensão', en: 'Outreach', es: 'Extensión', fr: 'Médiation', de: 'Transfer', zh: '科普实践', ar: 'خدمة المجتمع' },
+    ],
+    links: [
+      { label: 'LAR GitHub', url: 'https://github.com/ROBOLDO-UERN' },
+    ],
+  },
+  {
+    id: 'guilherme-souza',
+    group: 'student',
+    name: 'Guilherme Souza',
+    fullName: 'Guilherme Souza',
+    initials: 'GS',
+    role: {
+      pt: 'Pesquisador Discente • UERN',
+      en: 'Student Researcher • UERN',
+      es: 'Investigador Estudiantil • UERN',
+      fr: 'Étudiant-Chercheur • UERN',
+      de: 'Studentischer Forscher • UERN',
+      zh: '本科研究员（UERN）',
+      ar: 'باحث جامعي • UERN',
+    },
+    summary: {
+      pt: 'Estudante de Ciência da Computação na UERN e integrante do LAR, colaborando em atividades de pesquisa, software e robótica aplicada.',
+      en: 'Computer Science student at UERN and LAR member, collaborating on research, software, and applied robotics activities.',
+      es: 'Estudiante de Ciencias de la Computación en la UERN e integrante del LAR, colaborando en investigación, software y robótica aplicada.',
+      fr: 'Étudiant en Informatique à l’UERN et membre du LAR, collaborant à la recherche, au logiciel et à la robotique appliquée.',
+      de: 'Informatikstudent an der UERN und Mitglied des LAR, beteiligt an Forschung, Software und angewandter Robotik.',
+      zh: 'UERN 计算机科学专业学生及 LAR 成员，参与科研、软件与应用机器人项目。',
+      ar: 'طالب علوم حاسوب بجامعة UERN وعضو في مختبر LAR، يشارك في أنشطة البحث والبرمجيات والروبوتات.',
+    },
+    areas: [
+      { pt: 'Robótica', en: 'Robotics', es: 'Robótica', fr: 'Robotique', de: 'Robotik', zh: '机器人学', ar: 'الروبوتات' },
+      { pt: 'Software', en: 'Software', es: 'Software', fr: 'Logiciel', de: 'Software', zh: '软件工程', ar: 'البرمجيات' },
+    ],
+    links: [
+      { label: 'LAR GitHub', url: 'https://github.com/ROBOLDO-UERN' },
+    ],
+  },
+  {
+    id: 'jorge',
+    group: 'student',
+    name: 'Jorge',
+    fullName: 'Jorge',
+    initials: 'JO',
+    role: {
+      pt: 'Pesquisador Discente • UERN',
+      en: 'Student Researcher • UERN',
+      es: 'Investigador Estudiantil • UERN',
+      fr: 'Étudiant-Chercheur • UERN',
+      de: 'Studentischer Forscher • UERN',
+      zh: '本科研究员（UERN）',
+      ar: 'باحث جامعي • UERN',
+    },
+    summary: {
+      pt: 'Estudante de Ciência da Computação na UERN e integrante do LAR, atuando em projetos de robótica e tecnologia desenvolvidos no laboratório.',
+      en: 'Computer Science student at UERN and LAR member, working on robotics and technology projects developed at the lab.',
+      es: 'Estudiante de Ciencias de la Computación en la UERN e integrante del LAR, trabajando en proyectos de robótica y tecnología.',
+      fr: 'Étudiant en Informatique à l’UERN et membre du LAR, travaillant sur les projets de robotique et de technologie du laboratoire.',
+      de: 'Informatikstudent an der UERN und Mitglied des LAR, tätig in Robotik- und Technologieprojekten des Labors.',
+      zh: 'UERN 计算机科学专业学生及 LAR 成员，参与实验室的机器人与技术项目。',
+      ar: 'طالب علوم حاسوب بجامعة UERN وعضو في مختبر LAR، يعمل في مشاريع الروبوتات والتقنية بالمختبر.',
+    },
+    areas: [
+      { pt: 'Robótica', en: 'Robotics', es: 'Robótica', fr: 'Robotique', de: 'Robotik', zh: '机器人学', ar: 'الروبوتات' },
+      { pt: 'Tecnologia', en: 'Technology', es: 'Tecnología', fr: 'Technologie', de: 'Technologie', zh: '技术研发', ar: 'التقنية' },
+    ],
+    links: [
+      { label: 'LAR GitHub', url: 'https://github.com/ROBOLDO-UERN' },
+    ],
+  },
+  {
+    id: 'boris',
+    group: 'student',
+    name: 'Boris',
+    fullName: 'Boris',
+    initials: 'BO',
+    role: {
+      pt: 'Pesquisador Discente • UERN',
+      en: 'Student Researcher • UERN',
+      es: 'Investigador Estudiantil • UERN',
+      fr: 'Étudiant-Chercheur • UERN',
+      de: 'Studentischer Forscher • UERN',
+      zh: '本科研究员（UERN）',
+      ar: 'باحث جامعي • UERN',
+    },
+    summary: {
+      pt: 'Estudante de Ciência da Computação na UERN e integrante do LAR, colaborando em projetos de pesquisa, robótica e computação.',
+      en: 'Computer Science student at UERN and LAR member, collaborating on research, robotics, and computing projects.',
+      es: 'Estudiante de Ciencias de la Computación en la UERN e integrante del LAR, colaborando en proyectos de investigación y robótica.',
+      fr: 'Étudiant en Informatique à l’UERN et membre du LAR, collaborant à des projets de recherche et de robotique.',
+      de: 'Informatikstudent an der UERN und Mitglied des LAR, beteiligt an Forschungs- und Robotikprojekten.',
+      zh: 'UERN 计算机科学专业学生及 LAR 成员，参与科研、机器人与计算项目。',
+      ar: 'طالب علوم حاسوب بجامعة UERN وعضو في مختبر LAR، يشارك في مشاريع البحث والروبوتات.',
+    },
+    areas: [
+      { pt: 'Robótica', en: 'Robotics', es: 'Robótica', fr: 'Robotique', de: 'Robotik', zh: '机器人学', ar: 'الروبوتات' },
+      { pt: 'Ciência da Computação', en: 'Computer Science', es: 'Ciencias de la Computación', fr: 'Informatique', de: 'Informatik', zh: '计算机科学', ar: 'علوم الحاسوب' },
+    ],
+    links: [
+      { label: 'LAR GitHub', url: 'https://github.com/ROBOLDO-UERN' },
+    ],
+  },
+  {
+    id: 'juliana',
+    group: 'student',
+    name: 'Juliana',
+    fullName: 'Juliana',
+    initials: 'JU',
+    role: {
+      pt: 'Pesquisadora Discente • UERN',
+      en: 'Student Researcher • UERN',
+      es: 'Investigadora Estudiantil • UERN',
+      fr: 'Étudiante-Chercheuse • UERN',
+      de: 'Studentische Forscherin • UERN',
+      zh: '本科研究员（UERN）',
+      ar: 'باحثة جامعية • UERN',
+    },
+    summary: {
+      pt: 'Estudante de Ciência da Computação na UERN e integrante do LAR, atuando em projetos de pesquisa, extensão e robótica aplicada.',
+      en: 'Computer Science student at UERN and LAR member, working on research, outreach, and applied robotics projects.',
+      es: 'Estudiante de Ciencias de la Computación en la UERN e integrante del LAR, trabajando en investigación, extensión y robótica.',
+      fr: 'Étudiante en Informatique à l’UERN et membre du LAR, active dans les projets de recherche et de robotique.',
+      de: 'Informatikstudentin an der UERN und Mitglied des LAR, tätig in Forschungs-, Transfer- und Robotikprojekten.',
+      zh: 'UERN 计算机科学专业学生及 LAR 成员，参与科研、科普与机器人应用项目。',
+      ar: 'طالبة علوم حاسوب بجامعة UERN وعضوة في مختبر LAR، تعمل في مشاريع البحث والروبوتات.',
+    },
+    areas: [
+      { pt: 'Robótica', en: 'Robotics', es: 'Robótica', fr: 'Robotique', de: 'Robotik', zh: '机器人学', ar: 'الروبوتات' },
+      { pt: 'Pesquisa & Extensão', en: 'Research & Outreach', es: 'Investigación y Extensión', fr: 'Recherche & Médiation', de: 'Forschung & Transfer', zh: '科研与科普', ar: 'البحث وخدمة المجتمع' },
+    ],
+    links: [
+      { label: 'LAR GitHub', url: 'https://github.com/ROBOLDO-UERN' },
+    ],
+  },
+  {
+    id: 'kaio',
+    group: 'student',
+    name: 'Kaio',
+    fullName: 'Kaio',
+    initials: 'KA',
+    role: {
+      pt: 'Pesquisador Discente • UERN',
+      en: 'Student Researcher • UERN',
+      es: 'Investigador Estudiantil • UERN',
+      fr: 'Étudiant-Chercheur • UERN',
+      de: 'Studentischer Forscher • UERN',
+      zh: '本科研究员（UERN）',
+      ar: 'باحث جامعي • UERN',
+    },
+    summary: {
+      pt: 'Estudante de Ciência da Computação na UERN e integrante do LAR, contribuindo com desenvolvimento e pesquisa no laboratório.',
+      en: 'Computer Science student at UERN and LAR member, contributing to software development and research in the lab.',
+      es: 'Estudiante de Ciencias de la Computación en la UERN e integrante del LAR, contribuyendo al desarrollo e investigación.',
+      fr: 'Étudiant en Informatique à l’UERN et membre du LAR, contribuant au développement et à la recherche.',
+      de: 'Informatikstudent an der UERN und Mitglied des LAR, beteiligt an Entwicklung und Forschung im Labor.',
+      zh: 'UERN 计算机科学专业学生及 LAR 成员，参与实验室研发与研究工作。',
+      ar: 'طالب علوم حاسوب بجامعة UERN وعضو في مختبر LAR، يساهم في التطوير والبحث بالمختبر.',
+    },
+    areas: [
+      { pt: 'Robótica', en: 'Robotics', es: 'Robótica', fr: 'Robotique', de: 'Robotik', zh: '机器人学', ar: 'الروبوتات' },
+      { pt: 'Desenvolvimento', en: 'Development', es: 'Desarrollo', fr: 'Développement', de: 'Entwicklung', zh: '软件开发', ar: 'التطوير' },
+    ],
+    links: [
+      { label: 'LAR GitHub', url: 'https://github.com/ROBOLDO-UERN' },
     ],
   },
 ];
+
+export interface GalleryItem {
+  id: string;
+  src: string;
+  title: MultiText;
+}
 
 export const GALLERY_PHOTOS: GalleryItem[] = [
   {
     id: 'lab-team',
     src: './gallery/lar-lab-team.webp',
-    tag: { pt: 'Equipe no LAR', en: 'Team at LAR' },
-    title: { pt: 'Bancada de Pesquisa & Protótipos', en: 'Research Bench & Prototypes' },
+    title: {
+      pt: 'Professores, alunos e protótipos no LAR',
+      en: 'Professors, students, and prototypes inside LAR',
+      es: 'Profesores, estudiantes y prototipos en el LAR',
+      fr: 'Professeurs, étudiants et prototypes au LAR',
+      de: 'Lehrende, Studierende und Prototypen im LAR',
+      zh: '实验室师生与机器人原型合影',
+      ar: 'الأساتذة والطلاب والنماذج الأولية داخل المختبر',
+    },
   },
   {
     id: 'lab-rovers',
     src: './gallery/lar-lab-rovers.webp',
-    tag: { pt: 'Robôs Móveis', en: 'Mobile Robots' },
-    title: { pt: 'Rovers Autônomos & Sensores', en: 'Autonomous Rovers & Sensors' },
-  },
-  {
-    id: 'library-team',
-    src: './gallery/lar-library-team.webp',
-    tag: { pt: 'Campus Natal', en: 'Natal Campus' },
-    title: { pt: 'Ciência & Educação na UERN', en: 'Science & Education at UERN' },
+    title: {
+      pt: 'Plataformas móveis e sensores na bancada',
+      en: 'Mobile platforms and sensors on the workbench',
+      es: 'Plataformas móviles y sensores en mesa de pruebas',
+      fr: 'Plateformes mobiles et capteurs sur l’établi',
+      de: 'Mobile Plattformen und Sensorik auf der Werkbank',
+      zh: '实验台上的移动机器人平台与传感器',
+      ar: 'المنصات المتنقلة والمستشعرات على طاولة التجارب',
+    },
   },
   {
     id: 'group-session',
     src: './gallery/lar-group-full.webp',
-    tag: { pt: 'Orientação', en: 'Mentoring' },
-    title: { pt: 'Integração Docentes & Alunos', en: 'Faculty & Student Collaboration' },
+    title: {
+      pt: 'Sessão de orientação e desenvolvimento em equipe',
+      en: 'Mentoring and collaborative engineering session',
+      es: 'Sesión de tutoría y trabajo colaborativo',
+      fr: 'Séance d’encadrement et de travail collaboratif',
+      de: 'Betreuung und gemeinsame Projektarbeit im Labor',
+      zh: '团队科研指导与协作开发',
+      ar: 'جلسة إشراف علمي وعمل جماعي بالمختبر',
+    },
   },
   {
     id: 'corridor-demo',
     src: './gallery/lar-corridor.webp',
-    tag: { pt: 'Experimentação', en: 'Field Tests' },
-    title: { pt: 'Testes Práticos no Departamento', en: 'Hands-on Department Demonstrations' },
+    title: {
+      pt: 'Testes práticos no Departamento de Computação',
+      en: 'Field tests at the Computer Science Department',
+      es: 'Pruebas prácticas en el Departamento de Computación',
+      fr: 'Essais pratiques au Département d’Informatique',
+      de: 'Praxistests am Fachbereich Informatik',
+      zh: '计算机科学系走廊实地测试',
+      ar: 'اختبارات عملية في قسم علوم الحاسوب',
+    },
+  },
+  {
+    id: 'library-team',
+    src: './gallery/lar-library-team.webp',
+    title: {
+      pt: 'Apresentação de robôs no Campus Natal da UERN',
+      en: 'Robot showcase at UERN Natal Campus',
+      es: 'Presentación de robots en el Campus Natal de la UERN',
+      fr: 'Présentation de robots sur le Campus de Natal',
+      de: 'Roboterpräsentation am UERN-Campus Natal',
+      zh: '纳塔尔校区机器人展示交流',
+      ar: 'عرض الروبوتات في حرم جامعة UERN بناتال',
+    },
   },
   {
     id: 'library-wide',
     src: './gallery/lar-library-wide.webp',
-    tag: { pt: 'Comunidade', en: 'Community' },
-    title: { pt: 'Pesquisadores do LAR Reunidos', en: 'LAR Research Group' },
+    title: {
+      pt: 'Comunidade acadêmica do LAR reunida',
+      en: 'LAR academic research community',
+      es: 'Comunidad académica del LAR reunida',
+      fr: 'Communauté académique du LAR réunie',
+      de: 'Forschungsgemeinschaft des LAR',
+      zh: '实验室学术社区全体风采',
+      ar: 'مجتمع الباحثين في مختبر LAR',
+    },
+  },
+];
+
+export interface LabRobotFeature {
+  title: MultiText;
+  detail: MultiText;
+}
+
+export interface LabRobot {
+  id: string;
+  image: string;
+  isContain?: boolean;
+  bgClass: string;
+  glowAClass: string;
+  glowBClass: string;
+  accentBarClass: string;
+  countLabel: MultiText;
+  name: MultiText;
+  description: MultiText;
+  features: LabRobotFeature[];
+}
+
+export const LAB_ROBOTS: LabRobot[] = [
+  {
+    id: 'robo-cachorro',
+    image: './robots/robo-cachorro.jpg',
+    bgClass: 'from-[#052e2b] via-[#0d4a42] to-[#082f49]',
+    glowAClass: 'bg-emerald-400/30',
+    glowBClass: 'bg-cyan-400/25',
+    accentBarClass: 'bg-emerald-400',
+    countLabel: {
+      pt: '01 unidade • Quadrúpede',
+      en: '01 unit • Quadruped',
+      es: '01 unidad • Cuadrúpedo',
+      fr: '01 unité • Quadrupède',
+      de: '01 Einheit • Vierbeiner',
+      zh: '1 台 · 四足机器人',
+      ar: 'وحدة واحدة • رباعي الأرجل',
+    },
+    name: {
+      pt: 'Robô Cachorro',
+      en: 'Quadruped Robot Dog',
+      es: 'Robot Cuadrúpedo',
+      fr: 'Robot Quadrupède',
+      de: 'Vierbeiniger Roboterhund',
+      zh: '四足机器狗',
+      ar: 'روبوت كلب رباعي الأرجل',
+    },
+    description: {
+      pt: 'Plataforma quadrúpede ágil projetada para locomoção em terrenos variados, mapeamento e percepção inteligente de ambientes.',
+      en: 'Agile quadruped platform built for locomotion across varied terrain, mapping, and intelligent scene perception.',
+      es: 'Plataforma cuadrúpede ágil diseñada para locomoción en terrenos variados, mapeo y percepción inteligente.',
+      fr: 'Plateforme quadrupède agile conçue pour la locomotion sur terrains variés, la cartographie et la perception.',
+      de: 'Agile vierbeinige Plattform für Fortbewegung auf unebenem Gelände, Kartierung und Umgebungswahrnehmung.',
+      zh: '敏捷四足机器人平台，用于复杂地形运动控制、建图与智能环境感知。',
+      ar: 'منصة رباعية الأرجل مرنة مصممة للحركة على التضاريس المتنوعة ورسم الخرائط وإدراك البيئة.',
+    },
+    features: [
+      {
+        title: { pt: 'Locomoção Dinâmica', en: 'Dynamic Locomotion', es: 'Locomoción Dinámica', fr: 'Locomotion Dynamique', de: 'Dynamische Fortbewegung', zh: '动态运动控制', ar: 'حركة ديناميكية' },
+        detail: { pt: 'Equilíbrio ativo em 4 patas para pisos irregulares e rampas.', en: 'Active 4-legged balance across uneven floors and ramps.', es: 'Equilibrio activo en 4 patas para pisos irregulares.', fr: 'Équilibre actif sur 4 pattes pour sols irréguliers.', de: 'Aktives Gleichgewicht auf unebenen Böden.', zh: '四足主动平衡，适应不平地面与斜坡。', ar: 'توازن نشط بأربع أرجل على الأسطح غير المستوية.' },
+      },
+      {
+        title: { pt: 'Navegação Autônoma', en: 'Autonomous Navigation', es: 'Navegación Autónoma', fr: 'Navigation Autonome', de: 'Autonome Navigation', zh: '自主导航', ar: 'ملاحة ذاتية' },
+        detail: { pt: 'Desvio de obstáculos e planejamento de trajetórias em tempo real.', en: 'Real-time obstacle avoidance and path planning.', es: 'Evasión de obstáculos y planificación en tiempo real.', fr: 'Évitement d’obstacles en temps réel.', de: 'Echtzeit-Hindernisvermeidung und Pfadplanung.', zh: '实时避障与路径规划。', ar: 'تجنب العوائق وتخطيط المسار في الوقت الفعلي.' },
+      },
+      {
+        title: { pt: 'Visão & Sensores', en: 'Vision & Sensors', es: 'Visión y Sensores', fr: 'Vision & Capteurs', de: 'Vision & Sensorik', zh: '视觉与传感', ar: 'الرؤية والمستشعرات' },
+        detail: { pt: 'Câmeras de profundidade e telemetria para inspeção de ambientes.', en: 'Depth cameras and telemetry for environment inspection.', es: 'Cámaras de profundidad y telemetría.', fr: 'Caméras de profondeur et télémétrie.', de: 'Tiefenkameras und Telemetrie.', zh: '深度相机与遥测感知环境。', ar: 'كاميرات عمق وقياس عن بُعد لفحص البيئة.' },
+      },
+      {
+        title: { pt: 'Pesquisa Aplicada', en: 'Applied Research', es: 'Investigación Aplicada', fr: 'Recherche Appliquée', de: 'Angewandte Forschung', zh: '应用研究', ar: 'أبحاث تطبيقية' },
+        detail: { pt: 'Base para experimentos em controle motor, IA e robótica móvel.', en: 'Testbed for motor control, AI, and mobile robotics.', es: 'Base para experimentos en control motor e IA.', fr: 'Banc d’essai pour contrôle moteur et IA.', de: 'Testplattform für Motoriksteuerung und KI.', zh: '用于运动控制、AI 与移动机器人实验。', ar: 'منصة لتجارب التحكم الحركي والذكاء الاصطناعي.' },
+      },
+    ],
+  },
+  {
+    id: 'robo-humanoide',
+    image: './robots/humanoide.jpg',
+    bgClass: 'from-[#2e1065] via-[#4c1d95] to-[#1e1b4b]',
+    glowAClass: 'bg-fuchsia-400/30',
+    glowBClass: 'bg-violet-400/30',
+    accentBarClass: 'bg-fuchsia-400',
+    countLabel: {
+      pt: '01 unidade • Bípede',
+      en: '01 unit • Bipedal',
+      es: '01 unidad • Bípedo',
+      fr: '01 unité • Bipède',
+      de: '01 Einheit • Zweibeiner',
+      zh: '1 台 · 双足人形',
+      ar: 'وحدة واحدة • ثنائي الأرجل',
+    },
+    name: {
+      pt: 'Robô Humanoide',
+      en: 'Humanoid Robot',
+      es: 'Robot Humanoide',
+      fr: 'Robot Humanoïde',
+      de: 'Humanoider Roboter',
+      zh: '人形机器人',
+      ar: 'روبوت بشري',
+    },
+    description: {
+      pt: 'Plataforma antropomórfica voltada para estudos avançados de cinemática, manipulação articulada e interação humano-robô.',
+      en: 'Anthropomorphic platform dedicated to advanced kinematics, articulated manipulation, and human-robot interaction.',
+      es: 'Plataforma antropomórfica dedicada a cinemática avanzada, manipulación articulada e interacción humano-robot.',
+      fr: 'Plateforme anthropomorphe dédiée à la cinématique avancée et à l’interaction humain-robot.',
+      de: 'Anthropomorphe Plattform für Kinematik, artikulierte Manipulation und Mensch-Roboter-Interaktion.',
+      zh: '类人型机器人平台，专注于先进运动学、关节操作与人机交互研究。',
+      ar: 'منصة شبيهة بالإنسان مخصصة لدراسات الحركة المتقدمة والتفاعل بين الإنسان والروبوت.',
+    },
+    features: [
+      {
+        title: { pt: 'Cinemática Bípede', en: 'Bipedal Kinematics', es: 'Cinemática Bípeda', fr: 'Cinématique Bipède', de: 'Zweibeinige Kinematik', zh: '双足运动学', ar: 'حركية ثنائية الأرجل' },
+        detail: { pt: 'Múltiplos graus de liberdade para postura, marcha e gestos.', en: 'Multiple degrees of freedom for posture, gait, and gestures.', es: 'Múltiples grados de libertad para postura y gestos.', fr: 'Nombreux degrés de liberté pour posture et gestes.', de: 'Viele Freiheitsgrade für Haltung und Gestik.', zh: '多自由度支持姿态控制、步态与手势。', ar: 'درجات حرية متعددة للوضعية والمشي والإيماءات.' },
+      },
+      {
+        title: { pt: 'Manipulação Articulada', en: 'Articulated Manipulation', es: 'Manipulación Articulada', fr: 'Manipulation Articulée', de: 'Artikulierte Manipulation', zh: '关节协同操作', ar: 'معالجة مفصلية' },
+        detail: { pt: 'Braços e juntas coordenados para tarefas de precisão.', en: 'Coordinated arms and joints for precision tasks.', es: 'Brazos coordinados para tareas de precisión.', fr: 'Bras coordonnés pour tâches de précision.', de: 'Koordinierte Arme für Präzisionsaufgaben.', zh: '双臂与关节协同完成精细任务。', ar: 'أذرع ومفاصل منسقة للمهام الدقيقة.' },
+      },
+      {
+        title: { pt: 'Expressão & Presença', en: 'Presence & Expression', es: 'Expresión y Presencia', fr: 'Présence & Expression', de: 'Präsenz & Ausdruck', zh: '拟人化表达', ar: 'الحضور والتعبير' },
+        detail: { pt: 'Comunicação corporal natural em cenários de robótica social.', en: 'Natural body language in social robotics scenarios.', es: 'Lenguaje corporal natural en robótica social.', fr: 'Langage corporel naturel en robotique sociale.', de: 'Natürliche Körpersprache in der Sozialrobotik.', zh: '社交机器人场景下的自然肢体语言。', ar: 'لغة جسد طبيعية في سيناريوهات الروبوتات الاجتماعية.' },
+      },
+      {
+        title: { pt: 'Integração com IA', en: 'AI Integration', es: 'Integración con IA', fr: 'Intégration IA', de: 'KI-Integration', zh: '人工智能融合', ar: 'تكامل الذكاء الاصطناعي' },
+        detail: { pt: 'Percepção visual e tomada de decisão em experimentos de campo.', en: 'Visual perception and decision-making in lab experiments.', es: 'Percepción visual y toma de decisiones.', fr: 'Perception visuelle et prise de décision.', de: 'Visuelle Wahrnehmung und Entscheidungsfindung.', zh: '实验中的视觉感知与智能决策。', ar: 'إدراك بصري واتخاذ قرار في التجارب.' },
+      },
+    ],
+  },
+  {
+    id: 'naos',
+    image: './robots/nao.jpg',
+    bgClass: 'from-[#0c2359] via-[#153885] to-[#075985]',
+    glowAClass: 'bg-sky-400/30',
+    glowBClass: 'bg-amber-300/25',
+    accentBarClass: 'bg-sky-400',
+    countLabel: {
+      pt: '05 unidades • Frota do LAR',
+      en: '05 units • LAR Fleet',
+      es: '05 unidades • Flota del LAR',
+      fr: '05 unités • Flotte du LAR',
+      de: '05 Einheiten • LAR-Flotte',
+      zh: '5 台 · 实验室队列',
+      ar: '٥ وحدات • أسطول المختبر',
+    },
+    name: {
+      pt: 'Robôs NAO',
+      en: 'NAO Robots',
+      es: 'Robots NAO',
+      fr: 'Robots NAO',
+      de: 'NAO-Roboter',
+      zh: 'NAO 机器人队列',
+      ar: 'روبوتات NAO',
+    },
+    description: {
+      pt: 'Frota de 5 robôs humanoides programáveis amplamente utilizados em educação, computação afetiva e inclusão de crianças com TEA.',
+      en: 'Fleet of 5 programmable humanoid robots widely used in education, affective computing, and ASD inclusion.',
+      es: 'Flota de 5 robots humanoides programables utilizados en educación, computación afectiva e inclusión en TEA.',
+      fr: 'Flotte de 5 robots humanoïdes programmables utilisés en éducation, informatique affective et inclusion TSA.',
+      de: 'Flotte von 5 programmierbaren humanoiden Robotern für Bildung, Affective Computing und Autismus-Inklusion.',
+      zh: '由 5 台可编程人形机器人组成的队列，广泛用于教育、情感计算与自闭症儿童融合支持。',
+      ar: 'أسطول من ٥ روبوتات قابلة للبرمجة تُستخدم في التعليم والحوسبة العاطفية ودمج أطفال التوحد.',
+    },
+    features: [
+      {
+        title: { pt: 'Diálogo & Voz Natural', en: 'Speech & Dialogue', es: 'Voz y Diálogo', fr: 'Voix & Dialogue', de: 'Sprache & Dialog', zh: '自然语音交互', ar: 'الحوار والصوت الطبيعي' },
+        detail: { pt: 'Microfones direcionais e síntese de fala para interação direta.', en: 'Directional mics and speech synthesis for direct interaction.', es: 'Micrófonos direccionales y síntesis de habla.', fr: 'Microphones directionnels et synthèse vocale.', de: 'Richtmikrofone und Sprachsynthese.', zh: '定向麦克风与语音合成实现自然对话。', ar: 'ميكروفونات موجهة وتوليد كلام للتفاعل المباشر.' },
+      },
+      {
+        title: { pt: 'Apoio ao TEA & Inclusão', en: 'ASD & Inclusion', es: 'Apoyo al TEA', fr: 'Soutien TSA & Inclusion', de: 'Autismus-Inklusion', zh: '自闭症辅助与融合', ar: 'دعم التوحد والشمول' },
+        detail: { pt: 'Atividades terapêuticas e pedagógicas mediadas por robótica social.', en: 'Therapeutic and educational activities via social robotics.', es: 'Actividades pedagógicas mediadas por robótica social.', fr: 'Activités pédagogiques par robotique sociale.', de: 'Pädagogische Aktivitäten durch Sozialrobotik.', zh: '通过社交机器人开展康复与教学互动。', ar: 'أنشطة تعليمية وعلاجية عبر الروبوتات الاجتماعية.' },
+      },
+      {
+        title: { pt: 'Visão & Reconhecimento', en: 'Vision & Recognition', es: 'Visión y Reconocimiento', fr: 'Vision & Reconnaissance', de: 'Vision & Erkennung', zh: '视觉与人脸识别', ar: 'الرؤية والتعرف' },
+        detail: { pt: 'Detecção de rostos, expressões e objetos com câmeras integradas.', en: 'Face, expression, and object detection with built-in cameras.', es: 'Detección de rostros y objetos.', fr: 'Détection de visages et d’objets.', de: 'Gesichts- und Objekterkennung.', zh: '内置摄像头支持人脸、表情与物体识别。', ar: 'اكتشاف الوجوه والتعبيرات والأجسام.' },
+      },
+      {
+        title: { pt: 'Trabalho em Equipe (5x)', en: 'Multi-Robot Fleet (5x)', es: 'Flota Multirrobot (5x)', fr: 'Flotte Multi-Robots (5x)', de: 'Multi-Roboter-Flotte (5x)', zh: '五机协同实验', ar: 'أسطول متعدد الروبوتات' },
+        detail: { pt: 'Experimentação simultânea em turmas, oficinas e coordenação.', en: 'Simultaneous classroom workshops and multi-robot coordination.', es: 'Talleres simultáneos y coordinación entre robots.', fr: 'Ateliers simultanés et coordination multi-robots.', de: 'Gleichzeitige Workshops und Koordination.', zh: '支持课堂分组实践与多机协同实验。', ar: 'ورش عمل متزامنة وتنسيق بين عدة روبوتات.' },
+      },
+    ],
+  },
+  {
+    id: 'roboldo',
+    image: './brand/roboldo.png',
+    isContain: true,
+    bgClass: 'from-[#172554] via-[#1e3a8a] to-[#78350f]',
+    glowAClass: 'bg-amber-400/35',
+    glowBClass: 'bg-blue-400/30',
+    accentBarClass: 'bg-[#F2B705]',
+    countLabel: {
+      pt: '03 versões • Projeto autoral LAR',
+      en: '03 versions • Built at LAR',
+      es: '03 versiones • Proyecto LAR',
+      fr: '03 versions • Conçu au LAR',
+      de: '03 Versionen • LAR-Eigenbau',
+      zh: '3 个版本 · LAR 自主研发',
+      ar: '٣ إصدارات • تطوير مختبر LAR',
+    },
+    name: {
+      pt: 'Roboldo',
+      en: 'Roboldo',
+      es: 'Roboldo',
+      fr: 'Roboldo',
+      de: 'Roboldo',
+      zh: 'Roboldo 社交机器人',
+      ar: 'روبولدو (Roboldo)',
+    },
+    description: {
+      pt: 'Robô social e afetivo criado no próprio LAR/UERN, evoluído em 3 versões para unir hardware aberto, voz neural, visão e acessibilidade.',
+      en: 'Social and affective robot created at LAR/UERN, evolved across 3 versions uniting open hardware, neural speech, vision, and accessibility.',
+      es: 'Robot social y afectivo creado en el LAR/UERN, evolucionado en 3 versiones con hardware abierto, voz neuronal y accesibilidad.',
+      fr: 'Robot social et affectif créé au LAR/UERN, évolué en 3 versions alliant matériel ouvert, voix neurale et accessibilité.',
+      de: 'Am LAR/UERN entwickelter Sozialroboter in 3 Versionen mit Open Hardware, neuronaler Sprache und Barrierefreiheit.',
+      zh: '由 LAR/UERN 自主研发的社交情感机器人，历经 3 个版本演进，融合开源硬件、神经语音与无障碍技术。',
+      ar: 'روبوت اجتماعي طُوّر في مختبر LAR/UERN عبر ٣ إصدارات يجمع بين العتاد المفتوح والصوت الذكي وإمكانية الوصول.',
+    },
+    features: [
+      {
+        title: { pt: 'Expressões & Tela DWIN', en: 'Facial Display & Ears', es: 'Expresiones y Pantalla', fr: 'Expressions & Écran', de: 'Mimik & Display', zh: '表情屏幕与耳部动作', ar: 'شاشة تعبيرات الوجه' },
+        detail: { pt: 'Rosto interativo, orelhas articuladas e pescoço 2-DoF.', en: 'Interactive face, articulated ears, and 2-DoF neck.', es: 'Rostro interactivo, orejas articuladas y cuello 2-DoF.', fr: 'Visage interactif, oreilles articulées et cou 2-DoF.', de: 'Interaktives Gesicht, bewegliche Ohren und 2-DoF-Hals.', zh: '交互式表情屏、可动双耳与两自由度颈部。', ar: 'وجه تفاعلي وأذنان متحركتان ورقبة بمحورين.' },
+      },
+      {
+        title: { pt: 'IA Conversacional & Voz', en: 'Conversational AI & TTS', es: 'IA Conversacional y Voz', fr: 'IA Conversationnelle & Voix', de: 'Konversations-KI & Stimme', zh: '对话式 AI 与语音', ar: 'الذكاء التحاوري والصوت' },
+        detail: { pt: 'Reconhecimento de fala (STT), LLMs e voz neural offline (Piper).', en: 'Speech recognition (STT), LLMs, and offline neural TTS (Piper).', es: 'Reconocimiento de voz, LLMs y síntesis neuronal.', fr: 'Reconnaissance vocale, LLM et synthèse neurale.', de: 'Spracherkennung, LLMs und neuronale Sprachsynthese.', zh: '支持语音识别、大语言模型与离线神经语音合成。', ar: 'التعرف على الكلام والنماذج اللغوية والصوت العصبي.' },
+      },
+      {
+        title: { pt: 'Braços 3-DoF & Dual-ESP32', en: '3-DoF Arms & Dual-ESP32', es: 'Brazos 3-DoF y Dual-ESP32', fr: 'Bras 3-DoF & Dual-ESP32', de: '3-DoF-Arme & Dual-ESP32', zh: '三自由度双臂与双 ESP32', ar: 'أذرع ٣ محاور و Dual-ESP32' },
+        detail: { pt: 'Coreografias sincronizadas, controle PID e firmware aberto.', en: 'Synchronized gestures, PID control, and open firmware.', es: 'Gestos sincronizados, control PID y firmware abierto.', fr: 'Gestes synchronisés, contrôle PID et firmware ouvert.', de: 'Synchronisierte Gesten, PID-Regelung und Open Firmware.', zh: '同步动作编排、PID 闭环控制与开源固件。', ar: 'حركات متزامنة وتحكم PID وبرمجيات مفتوحة.' },
+      },
+      {
+        title: { pt: '3 Gerações em Evolução', en: '3 Evolving Generations', es: '3 Generaciones', fr: '3 Générations', de: '3 Generationen', zh: '三代持续演进', ar: '٣ أجيال متطورة' },
+        detail: { pt: 'Da prototipagem inicial ao Roboldo OS com SLAM e jogos.', en: 'From early prototypes to Roboldo OS with SLAM and games.', es: 'Desde los prototipos iniciales hasta Roboldo OS con SLAM.', fr: 'Des premiers prototypes à Roboldo OS avec SLAM.', de: 'Von frühen Prototypen bis zu Roboldo OS mit SLAM.', zh: '从早期原型演进至支持 SLAM 与教育游戏的 Roboldo OS。', ar: 'من النماذج الأولية إلى نظام Roboldo OS مع SLAM.' },
+      },
+    ],
   },
 ];
